@@ -21,7 +21,7 @@
         button{font-family:inherit;cursor:pointer}
         .container{max-width:1220px;margin:0 auto;padding:0 20px}
 
-        /* ========== SITE PUBLIC ========== */
+        /* SITE PUBLIC */
         #sitePublic{display:block}
 
         header{background:var(--white);box-shadow:0 4px 18px rgba(20,33,61,.08);position:sticky;top:0;z-index:1000}
@@ -142,7 +142,7 @@
         .bottom-bar-socials a:hover{color:var(--orange)}
         .footer-bottom{text-align:center;padding:14px 0;font-size:.85rem;border-top:1px solid rgba(255,255,255,.08)}
 
-        /* ========== ADMIN ========== */
+        /* ADMIN */
         #adminApp{display:none;min-height:100vh;background:#f4f6f9}
         .login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#14213d,#2b3a4a)}
         .login-box{background:var(--white);padding:40px;border-radius:10px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
@@ -213,7 +213,6 @@
 
 <!-- ================= SITE PUBLIC ================= -->
 <div id="sitePublic">
-
     <header>
         <div class="container navbar">
             <a href="#accueil" class="brand">
@@ -223,7 +222,6 @@
                     <span>LUALABA • KOLWEZI (RDC)</span>
                 </div>
             </a>
-
             <ul class="nav-menu" id="navMenu">
                 <li class="nav-item">
                     <a href="#accueil">HOME <i class="fas fa-chevron-down"></i></a>
@@ -264,7 +262,6 @@
                 <li class="nav-item"><a href="#contact">CONTACT</a></li>
                 <li class="nav-item"><a href="#admin" onclick="openAdminView()" style="color:var(--orange);">ADMIN</a></li>
             </ul>
-
             <div class="search-btn" title="Rechercher"><i class="fas fa-search"></i></div>
             <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
         </div>
@@ -618,11 +615,12 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = 'https://bikwvptouxzrsymkecxj.supabase.co';
+/* ==== CONFIGURATION SUPABASE CORRIGÉE ==== */
+const SUPABASE_URL = 'https://ktdnevesgdmhophcozjv.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_oTVUFwPu77U_Ojyf2HTUqQ_F8SHywT5';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-/* ===== NAVIGATION SITE / ADMIN ===== */
+/* ==== NAVIGATION ==== */
 function openAdminView(){
     document.getElementById('sitePublic').style.display = 'none';
     document.getElementById('adminApp').style.display = 'block';
@@ -636,7 +634,7 @@ function closeAdminView(){
     loadPublicData();
 }
 
-/* ===== AUTH ADMIN ===== */
+/* ==== AUTH ==== */
 let currentUser = null;
 async function checkSession(){
     const { data:{ session } } = await supabaseClient.auth.getSession();
@@ -658,6 +656,7 @@ async function loginAdmin(){
         document.getElementById('loginMsg').textContent = 'Erreur : ' + error.message;
     } else {
         currentUser = data.user;
+        document.getElementById('loginMsg').textContent = '';
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('adminLayout').style.display = 'block';
         loadAllAdmin();
@@ -677,7 +676,7 @@ function showPanel(id, el){
     document.getElementById('panelTitle').textContent = titles[id] || 'Admin';
 }
 
-/* ===== CHARGEMENT PUBLIC ===== */
+/* ==== PUBLIC ==== */
 async function loadPublicData(){
     await loadContentPublic();
     await loadProgramsPublic();
@@ -785,7 +784,7 @@ async function loadGalleryPublic(){
     });
 }
 
-/* ===== FORMULAIRE CONTACT ===== */
+/* ==== CONTACT ==== */
 document.getElementById('contactForm').addEventListener('submit', async (e)=>{
     e.preventDefault();
     const payload = {
@@ -802,7 +801,7 @@ document.getElementById('contactForm').addEventListener('submit', async (e)=>{
     }
 });
 
-/* ===== ADMIN CHARGEMENT ===== */
+/* ==== ADMIN ==== */
 async function loadAllAdmin(){
     await loadDashboard();
     await loadMessages();
@@ -1007,7 +1006,7 @@ async function deleteRow(table, id){
     loadDashboard();
 }
 
-/* ===== MENU MOBILE & DIVERS ===== */
+/* ==== MENU MOBILE & COMPTEURS ==== */
 document.getElementById('menuToggle').addEventListener('click', ()=>{
     document.getElementById('navMenu').classList.toggle('active');
 });
@@ -1042,7 +1041,7 @@ new IntersectionObserver((entries)=>{
     entries.forEach(en=>{ if(en.isIntersecting && !started){ started = true; animateCounters(); }});
 },{threshold:.25}).observe(document.querySelector('.stats-band'));
 
-/* ===== INITIALISATION ===== */
+/* ==== INITIALISATION ==== */
 loadPublicData();
 if(location.hash === '#admin') openAdminView();
 </script>
