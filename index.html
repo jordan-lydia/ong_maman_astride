@@ -28,9 +28,7 @@
             box-sizing: border-box;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Open Sans', sans-serif;
@@ -46,22 +44,41 @@
             font-weight: 700;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+        a { text-decoration: none; color: inherit; }
 
         .container {
-            max-width: 1200px;
+            max-width: 1220px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        /* TOPBAR (style Charido) */
+        /* ================= PLACEHOLDERS IMAGES (À REMPLACER PLUS TARD) ================= */
+        .img-slot {
+            background: linear-gradient(135deg, #e9eef5 0%, #d7dfea 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--charido-slate);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-align: center;
+            gap: 8px;
+            border: 2px dashed #b9c5d4;
+            position: relative;
+            overflow: hidden;
+        }
+        .img-slot i {
+            font-size: 1.8rem;
+            color: var(--charido-orange);
+        }
+
+        /* ================= TOPBAR ================= */
         .topbar {
             background: var(--charido-navy);
             color: #dce3ea;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             padding: 9px 0;
         }
 
@@ -80,22 +97,16 @@
             flex-wrap: wrap;
         }
 
-        .topbar i {
-            color: var(--charido-orange);
-            margin-right: 6px;
-        }
+        .topbar i { color: var(--charido-orange); margin-right: 6px; }
 
         .topbar-socials a {
             margin-left: 10px;
             color: #dce3ea;
             transition: color 0.25s;
         }
+        .topbar-socials a:hover { color: var(--charido-orange); }
 
-        .topbar-socials a:hover {
-            color: var(--charido-orange);
-        }
-
-        /* HEADER / NAVBAR */
+        /* ================= HEADER / MENU TEXTUEL ================= */
         header {
             background: var(--white);
             box-shadow: 0 4px 18px rgba(20, 33, 61, 0.08);
@@ -108,147 +119,207 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            min-height: 82px;
-            gap: 20px;
+            min-height: 84px;
+            gap: 16px;
         }
 
         .brand {
             display: flex;
             align-items: center;
             gap: 12px;
+            flex-shrink: 0;
         }
 
-        .brand img {
-            width: 54px;
-            height: 54px;
+        .brand-logo {
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
-            object-fit: cover;
             border: 2px solid var(--charido-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--charido-bg-light);
+            color: var(--charido-orange);
+            font-size: 1.3rem;
+            overflow: hidden;
         }
+        /* Si vous ajoutez logo.jpg plus tard, remplacez le contenu par <img src="logo.jpg"> */
 
         .brand-title {
             font-family: 'Montserrat', sans-serif;
             font-weight: 800;
-            font-size: 1rem;
+            font-size: 0.98rem;
             line-height: 1.15;
             color: var(--charido-navy);
         }
 
         .brand-title span {
             display: block;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
             color: var(--charido-orange);
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
         }
 
+        /* MENU TEXTUEL EXACT (Captures TemplateMonster) */
         .nav-menu {
             display: flex;
             list-style: none;
             align-items: center;
-            gap: 24px;
+            gap: 6px;
         }
 
-        .nav-item {
-            position: relative;
-        }
+        .nav-item { position: relative; }
 
         .nav-item > a {
             font-family: 'Montserrat', sans-serif;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 700;
             text-transform: uppercase;
-            padding: 28px 2px;
+            letter-spacing: 0.4px;
+            padding: 30px 12px;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            color: var(--charido-navy);
+            gap: 6px;
+            color: #1c1c1c;
             transition: color 0.25s;
+            cursor: pointer;
         }
 
-        .nav-item > a:hover {
+        .nav-item > a i {
+            font-size: 0.68rem;
+            transition: transform 0.25s;
+        }
+
+        .nav-item:hover > a,
+        .nav-item.active > a {
             color: var(--charido-orange);
         }
 
+        .nav-item:hover > a i {
+            transform: rotate(180deg);
+        }
+
+        /* SOUS-MENUS BLANCS TEXTUELS */
         .dropdown {
             position: absolute;
             top: 100%;
             left: 0;
-            min-width: 210px;
+            min-width: 225px;
             background: var(--white);
-            border-top: 3px solid var(--charido-orange);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
             list-style: none;
+            padding: 12px 0;
             opacity: 0;
             visibility: hidden;
-            transform: translateY(8px);
+            transform: translateY(10px);
             transition: all 0.22s ease;
             z-index: 1200;
         }
 
-        .nav-item:hover .dropdown {
+        .nav-item:hover > .dropdown {
             opacity: 1;
             visibility: visible;
             transform: translateY(0);
         }
 
         .dropdown li a {
-            display: block;
-            padding: 11px 18px;
-            font-size: 0.88rem;
-            border-bottom: 1px solid var(--charido-border);
-            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #4a4a4a;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s;
         }
 
-        .dropdown li a:hover {
-            background: var(--charido-bg-light);
+        .dropdown li a:hover,
+        .dropdown li.active > a {
             color: var(--charido-orange);
         }
 
-        .header-call {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--charido-orange);
-            color: var(--white);
-            padding: 10px 18px;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            line-height: 1.25;
-            white-space: nowrap;
+        /* Sous-menu imbriqué (GALLERY dans PAGE) */
+        .submenu-parent { position: relative; }
+
+        .submenu-parent > .dropdown {
+            top: -12px;
+            left: 100%;
+            margin-left: 2px;
         }
 
-        .header-call strong {
-            display: block;
-            font-size: 0.95rem;
+        .submenu-parent:hover > .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* BOUTON RECHERCHE ROND */
+        .search-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--white);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            flex-shrink: 0;
+        }
+
+        .search-btn:hover {
+            background: var(--charido-orange);
+            color: var(--white);
         }
 
         .menu-toggle {
             display: none;
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             color: var(--charido-navy);
             cursor: pointer;
         }
 
-        /* HERO */
+        /* ================= HERO ================= */
         .hero {
             position: relative;
             min-height: 560px;
             display: flex;
             align-items: center;
-            background: linear-gradient(90deg, rgba(20, 33, 61, 0.88) 0%, rgba(20, 33, 61, 0.62) 60%, rgba(20, 33, 61, 0.35) 100%),
-                        url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            background: linear-gradient(90deg, rgba(20, 33, 61, 0.92) 0%, rgba(20, 33, 61, 0.68) 60%, rgba(20, 33, 61, 0.45) 100%);
             color: var(--white);
             padding: 80px 0;
         }
 
-        .hero-box {
-            max-width: 680px;
+        /* Fond image placeholder du Hero */
+        .hero-bg-slot {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.35;
+            background: linear-gradient(135deg, #2b3a4a, #14213d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8fa1b5;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
+
+        .hero-box { max-width: 700px; }
 
         .hero-tag {
             display: inline-block;
-            background: rgba(244, 106, 37, 0.2);
+            background: rgba(244, 106, 37, 0.25);
             border-left: 4px solid var(--charido-orange);
             padding: 6px 14px;
             font-size: 0.85rem;
@@ -260,8 +331,8 @@
 
         .hero h1 {
             color: var(--white);
-            font-size: clamp(2.1rem, 4.5vw, 3.3rem);
-            line-height: 1.15;
+            font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+            line-height: 1.12;
             margin-bottom: 18px;
         }
 
@@ -289,7 +360,6 @@
             background: var(--charido-orange);
             color: var(--white);
         }
-
         .btn-orange:hover {
             background: var(--charido-orange-dark);
             transform: translateY(-2px);
@@ -301,16 +371,13 @@
             background: transparent;
             margin-left: 10px;
         }
-
         .btn-outline:hover {
             background: var(--white);
             color: var(--charido-navy);
         }
 
-        /* SECTIONS */
-        section {
-            padding: 80px 0;
-        }
+        /* ================= SECTIONS ================= */
+        section { padding: 80px 0; }
 
         .section-head {
             text-align: center;
@@ -332,7 +399,7 @@
             margin-top: 6px;
         }
 
-        /* CAUSES / PROGRAMMES (3 cartes style Charido) */
+        /* ================= SERVICES / CAUSES ================= */
         .causes-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -349,10 +416,11 @@
             flex-direction: column;
         }
 
-        .cause-card img {
+        .cause-card .img-slot {
             width: 100%;
             height: 210px;
-            object-fit: cover;
+            border: none;
+            border-bottom: 2px dashed #b9c5d4;
         }
 
         .cause-body {
@@ -362,11 +430,7 @@
             flex-direction: column;
         }
 
-        .cause-body h3 {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-        }
-
+        .cause-body h3 { font-size: 1.2rem; margin-bottom: 10px; }
         .cause-body p {
             color: var(--text-muted);
             font-size: 0.94rem;
@@ -381,16 +445,13 @@
             overflow: hidden;
             margin-bottom: 18px;
         }
-
         .progress-fill {
             height: 100%;
             background: var(--charido-orange);
         }
 
-        /* ABOUT (style "About Our Charido") */
-        .about-section {
-            background: var(--charido-bg-light);
-        }
+        /* ================= ABOUT ================= */
+        .about-section { background: var(--charido-bg-light); }
 
         .about-grid {
             display: grid;
@@ -399,12 +460,11 @@
             align-items: center;
         }
 
-        .about-media {
-            position: relative;
-        }
+        .about-media { position: relative; }
 
-        .about-media img {
+        .about-media .img-slot {
             width: 100%;
+            height: 380px;
             border-radius: 10px;
             box-shadow: 0 14px 30px rgba(20, 33, 61, 0.12);
         }
@@ -422,15 +482,8 @@
             font-size: 0.9rem;
         }
 
-        .about-content h2 {
-            font-size: 2rem;
-            margin-bottom: 14px;
-        }
-
-        .about-content p {
-            margin-bottom: 14px;
-            color: var(--text-main);
-        }
+        .about-content h2 { font-size: 2rem; margin-bottom: 14px; }
+        .about-content p { margin-bottom: 14px; color: var(--text-main); }
 
         .about-quote {
             border-left: 4px solid var(--charido-orange);
@@ -441,7 +494,7 @@
             color: var(--charido-navy);
         }
 
-        /* STATS BAND (orange plein style Charido) */
+        /* ================= STATS BAND ================= */
         .stats-band {
             background: var(--charido-orange);
             color: var(--white);
@@ -455,11 +508,7 @@
             text-align: center;
         }
 
-        .stat-box i {
-            font-size: 2.3rem;
-            margin-bottom: 10px;
-            opacity: 0.95;
-        }
+        .stat-box i { font-size: 2.3rem; margin-bottom: 10px; opacity: 0.95; }
 
         .stat-number {
             font-family: 'Montserrat', sans-serif;
@@ -468,17 +517,10 @@
             line-height: 1.1;
         }
 
-        .stat-label {
-            margin-top: 6px;
-            font-size: 0.96rem;
-            font-weight: 600;
-        }
+        .stat-label { margin-top: 6px; font-size: 0.96rem; font-weight: 600; }
 
-        /* EVENTS (style "Latest Upcoming Events") */
-        .events-list {
-            display: grid;
-            gap: 20px;
-        }
+        /* ================= EVENTS ================= */
+        .events-list { display: grid; gap: 20px; }
 
         .event-row {
             display: grid;
@@ -498,6 +540,8 @@
             padding: 12px 8px;
             border-radius: 6px;
             font-family: 'Montserrat', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
         }
 
         .event-date strong {
@@ -513,10 +557,8 @@
             margin-top: 6px;
         }
 
-        /* TEAM / LEADERSHIP */
-        .team-section {
-            background: var(--charido-bg-light);
-        }
+        /* ================= TEAM ================= */
+        .team-section { background: var(--charido-bg-light); }
 
         .team-grid {
             display: grid;
@@ -558,7 +600,42 @@
             margin-top: 4px;
         }
 
-        /* DONATION & CONTACT */
+        /* ================= TESTIMONIAL / GALLERY / FAQ (Pages demandées dans le menu) ================= */
+        .simple-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .quote-card {
+            background: var(--white);
+            border: 1px solid var(--charido-border);
+            border-left: 4px solid var(--charido-orange);
+            padding: 24px;
+            border-radius: 6px;
+            box-shadow: 0 5px 16px rgba(0,0,0,0.05);
+        }
+        .quote-card p { font-style: italic; color: var(--text-main); margin-bottom: 12px; }
+        .quote-card strong { color: var(--charido-navy); font-size: 0.9rem; }
+
+        .gallery-slot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+        .gallery-slot-grid .img-slot { height: 180px; border-radius: 8px; }
+
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--charido-border);
+            border-radius: 6px;
+            padding: 18px 22px;
+            margin-bottom: 14px;
+        }
+        .faq-item h4 { font-size: 1rem; margin-bottom: 6px; color: var(--charido-navy); }
+        .faq-item p { font-size: 0.93rem; color: var(--text-muted); }
+
+        /* ================= CONTACT ================= */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1.15fr;
@@ -572,22 +649,14 @@
             border: 1px solid var(--charido-border);
         }
 
-        .contact-item {
-            display: flex;
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-
+        .contact-item { display: flex; gap: 14px; margin-bottom: 18px; }
         .contact-item i {
             color: var(--charido-orange);
             font-size: 1.2rem;
             margin-top: 3px;
         }
 
-        .form-card form {
-            display: grid;
-            gap: 14px;
-        }
+        .form-card form { display: grid; gap: 14px; }
 
         .form-card input, .form-card select, .form-card textarea {
             width: 100%;
@@ -599,7 +668,7 @@
             background: var(--white);
         }
 
-        /* FOOTER (sombre 4 colonnes style Charido) */
+        /* ================= FOOTER ================= */
         footer {
             background: #0d1629;
             color: #c8d2dc;
@@ -613,24 +682,10 @@
             margin-bottom: 36px;
         }
 
-        footer h4 {
-            color: var(--white);
-            margin-bottom: 16px;
-            font-size: 1.05rem;
-        }
-
-        footer ul {
-            list-style: none;
-        }
-
-        footer li {
-            margin-bottom: 10px;
-            font-size: 0.92rem;
-        }
-
-        footer a:hover {
-            color: var(--charido-orange);
-        }
+        footer h4 { color: var(--white); margin-bottom: 16px; font-size: 1.05rem; }
+        footer ul { list-style: none; }
+        footer li { margin-bottom: 10px; font-size: 0.92rem; }
+        footer a:hover { color: var(--charido-orange); }
 
         .gallery-mini {
             display: grid;
@@ -638,12 +693,13 @@
             gap: 8px;
         }
 
-        .gallery-mini img {
+        .gallery-mini .img-slot {
             width: 100%;
             height: 64px;
-            object-fit: cover;
             border-radius: 4px;
+            font-size: 0.65rem;
         }
+        .gallery-mini .img-slot i { font-size: 1rem; }
 
         .footer-bottom {
             border-top: 1px solid rgba(255, 255, 255, 0.12);
@@ -652,14 +708,9 @@
             font-size: 0.88rem;
         }
 
-        /* RESPONSIVE */
-        @media (max-width: 960px) {
-            .header-call {
-                display: none;
-            }
-            .menu-toggle {
-                display: block;
-            }
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 1060px) {
+            .menu-toggle { display: block; }
             .nav-menu {
                 display: none;
                 position: absolute;
@@ -669,18 +720,14 @@
                 background: var(--white);
                 flex-direction: column;
                 align-items: flex-start;
-                padding: 18px 24px;
+                padding: 16px 24px 22px;
                 gap: 0;
-                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+                box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
             }
-            .nav-menu.active {
-                display: flex;
-            }
-            .nav-item {
-                width: 100%;
-            }
+            .nav-menu.active { display: flex; }
+            .nav-item { width: 100%; border-bottom: 1px solid var(--charido-border); }
             .nav-item > a {
-                padding: 12px 0;
+                padding: 14px 0;
                 width: 100%;
                 justify-content: space-between;
             }
@@ -690,15 +737,18 @@
                 visibility: visible;
                 transform: none;
                 box-shadow: none;
-                border-top: none;
-                padding-left: 14px;
+                display: none;
+                padding: 6px 0 8px 16px;
+                min-width: 100%;
             }
-            .about-grid, .contact-grid {
-                grid-template-columns: 1fr;
-            }
-            .event-row {
-                grid-template-columns: 1fr;
-            }
+            .nav-item.open > .dropdown { display: block; }
+            .submenu-parent > .dropdown { left: 0; margin-left: 0; }
+            .submenu-parent.open > .dropdown { display: block; }
+        }
+
+        @media (max-width: 900px) {
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .event-row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -727,43 +777,66 @@
     <header>
         <div class="container navbar">
             <a href="#accueil" class="brand">
-                <img src="logo.jpg" alt="Logo O.N.G Maman Astrid Ngolu" onerror="this.src='https://via.placeholder.com/54/f46a25/ffffff?text=ONG'">
+                <div class="brand-logo">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
                 <div class="brand-title">
                     O.N.G MAMAN ASTRIDE NGOLU
                     <span>LUALABA • KOLWEZI (RDC)</span>
                 </div>
             </a>
 
+            <!-- MENU TEXTUEL EXACT DU TEMPLATE -->
             <ul class="nav-menu" id="navMenu">
                 <li class="nav-item">
-                    <a href="#accueil">Accueil <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i></a>
+                    <a href="#accueil">HOME <i class="fas fa-chevron-down"></i></a>
                     <ul class="dropdown">
-                        <li><a href="#accueil">Accueil Principal</a></li>
-                        <li><a href="#programmes">Nos Programmes</a></li>
-                        <li><a href="#evenements">Événements</a></li>
+                        <li class="active"><a href="#accueil">HOME MAIN</a></li>
+                        <li><a href="#programmes">HOME-LANDING</a></li>
+                        <li><a href="#evenements">HOME-VIDEO</a></li>
                     </ul>
                 </li>
-                <li class="nav-item"><a href="#apropos">À propos</a></li>
-                <li class="nav-item"><a href="#programmes">Programmes</a></li>
-                <li class="nav-item"><a href="#evenements">Événements</a></li>
+
+                <li class="nav-item"><a href="#apropos">ABOUT</a></li>
+
+                <li class="nav-item"><a href="#don">DONATION</a></li>
+
+                <li class="nav-item"><a href="#evenements">EVENT</a></li>
+
                 <li class="nav-item">
-                    <a href="#equipe">Équipe <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i></a>
+                    <a href="#services">PAGE <i class="fas fa-chevron-down"></i></a>
                     <ul class="dropdown">
-                        <li><a href="#equipe">Direction Nationale</a></li>
-                        <li><a href="#impact">Impact &amp; Chiffres</a></li>
-                        <li><a href="#contact">Faire un don</a></li>
+                        <li><a href="#services">SERVICE</a></li>
+                        <li class="submenu-parent">
+                            <a href="#galerie">GALLERY <i class="fas fa-chevron-down" style="font-size:0.65rem;"></i></a>
+                            <ul class="dropdown">
+                                <li><a href="#galerie">GALLERY GRID</a></li>
+                                <li><a href="#galerie">GALLERY MASONRY</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#temoignages">TESTIMONIAL</a></li>
+                        <li><a href="#equipe">TEAM</a></li>
+                        <li><a href="#faq">FAQ'S</a></li>
                     </ul>
                 </li>
-                <li class="nav-item"><a href="#contact">Contact</a></li>
+
+                <li class="nav-item">
+                    <a href="#blog">BLOG <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="#blog">BLOG LEFT SIDEBAR</a></li>
+                        <li><a href="#blog">BLOG RIGHT SIDEBAR</a></li>
+                        <li><a href="#blog">BLOG RIGHT 2COLUMN</a></li>
+                        <li><a href="#blog">BLOG LEFT 2COLUMN</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item"><a href="#contact">CONTACT</a></li>
             </ul>
 
-            <a href="#contact" class="header-call">
-                <i class="fas fa-phone-volume fa-lg"></i>
-                <div>
-                    Soutien &amp; Dons
-                    <strong>Kolwezi, Lualaba</strong>
-                </div>
-            </a>
+            <!-- BOUTON RECHERCHE ROND (comme captures) -->
+            <div class="search-btn" title="Rechercher">
+                <i class="fas fa-search"></i>
+            </div>
 
             <div class="menu-toggle" id="menuToggle" aria-label="Menu">
                 <i class="fas fa-bars"></i>
@@ -773,30 +846,37 @@
 
     <!-- HERO -->
     <section class="hero" id="accueil">
+        <!-- Emplacement pour l'image de fond du Hero (à remplacer plus tard) -->
+        <div class="hero-bg-slot">
+            <span>[ IMAGE DE FOND HERO — À AJOUTER ]</span>
+        </div>
         <div class="container">
             <div class="hero-box">
-                <div class="hero-tag">O.N.G Maman Astrid Ngolu • Kolwezi</div>
+                <div class="hero-tag">START DONATE CHARITY FUNDRAISING</div>
                 <h1>L'amour est en action</h1>
                 <p>
                     Soutenir les personnes en difficulté et les filles-mères dans la province du Lualaba,
                     ville de Kolwezi, avec dignité, solidarité et accompagnement durable.
                 </p>
-                <a href="#contact" class="btn btn-orange"><i class="fas fa-hand-holding-heart"></i> Faire un don</a>
+                <a href="#don" class="btn btn-orange"><i class="fas fa-hand-holding-heart"></i> Faire un don</a>
                 <a href="#apropos" class="btn btn-outline">Découvrir l'ONG</a>
             </div>
         </div>
     </section>
 
-    <!-- PROGRAMMES / CAUSES -->
-    <section id="programmes">
+    <!-- SERVICES / PROGRAMMES -->
+    <section id="services">
         <div class="container">
             <div class="section-head">
                 <span>Nos Missions</span>
-                <h2>Programmes de Solidarité</h2>
+                <h2>Programmes &amp; Services de Solidarité</h2>
             </div>
             <div class="causes-grid">
                 <article class="cause-card">
-                    <img src="https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=800&q=80" alt="Soutien aux personnes en difficulté">
+                    <div class="img-slot">
+                        <i class="fas fa-image"></i>
+                        <span>[ PHOTO PROGRAMME 1 ]</span>
+                    </div>
                     <div class="cause-body">
                         <h3>Personnes en difficulté</h3>
                         <p>
@@ -809,7 +889,10 @@
                 </article>
 
                 <article class="cause-card">
-                    <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80" alt="Autonomisation des filles-mères">
+                    <div class="img-slot">
+                        <i class="fas fa-image"></i>
+                        <span>[ PHOTO PROGRAMME 2 ]</span>
+                    </div>
                     <div class="cause-body">
                         <h3>Accompagnement des filles-mères</h3>
                         <p>
@@ -822,7 +905,10 @@
                 </article>
 
                 <article class="cause-card">
-                    <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=800&q=80" alt="Actions communautaires">
+                    <div class="img-slot">
+                        <i class="fas fa-image"></i>
+                        <span>[ PHOTO PROGRAMME 3 ]</span>
+                    </div>
                     <div class="cause-body">
                         <h3>Campagnes « Amour en Action »</h3>
                         <p>
@@ -841,7 +927,10 @@
     <section class="about-section" id="apropos">
         <div class="container about-grid">
             <div class="about-media">
-                <img src="https://images.unsplash.com/photo-1532629345631-0756a6a2766f?auto=format&fit=crop&w=900&q=80" alt="Action humanitaire à Kolwezi">
+                <div class="img-slot">
+                    <i class="fas fa-image"></i>
+                    <span>[ PHOTO À PROPOS — KOLWEZI ]</span>
+                </div>
                 <div class="about-badge">Kolwezi • Province du Lualaba</div>
             </div>
             <div class="about-content">
@@ -922,7 +1011,7 @@
     <section class="team-section" id="equipe">
         <div class="container">
             <div class="section-head">
-                <span>Gouvernance</span>
+                <span>Gouvernance • TEAM</span>
                 <h2>Équipe Dirigeante</h2>
             </div>
             <div class="team-grid">
@@ -946,7 +1035,107 @@
         </div>
     </section>
 
-    <!-- CONTACT & DON -->
+    <!-- TÉMOIGNAGES (TESTIMONIAL) -->
+    <section id="temoignages">
+        <div class="container">
+            <div class="section-head">
+                <span>TESTIMONIAL</span>
+                <h2>Paroles de Bénéficiaires</h2>
+            </div>
+            <div class="simple-grid">
+                <div class="quote-card">
+                    <p>« Grâce au soutien de l'O.N.G, j'ai pu recevoir des conseils et un accompagnement pour ma reconstruction. »</p>
+                    <strong>— Fille-mère accompagnée, Kolwezi</strong>
+                </div>
+                <div class="quote-card">
+                    <p>« L'amour est en action : leur équipe est toujours présente pour les familles en difficulté. »</p>
+                    <strong>— Habitant de Kolwezi, Lualaba</strong>
+                </div>
+                <div class="quote-card">
+                    <p>« Un accompagnement humain et solidaire qui redonne espoir. »</p>
+                    <strong>— Partenaire local</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section id="galerie" style="background: var(--charido-bg-light);">
+        <div class="container">
+            <div class="section-head">
+                <span>GALLERY</span>
+                <h2>Galerie Terrain</h2>
+            </div>
+            <div class="gallery-slot-grid">
+                <div class="img-slot"><i class="fas fa-image"></i><span>[ PHOTO 1 ]</span></div>
+                <div class="img-slot"><i class="fas fa-image"></i><span>[ PHOTO 2 ]</span></div>
+                <div class="img-slot"><i class="fas fa-image"></i><span>[ PHOTO 3 ]</span></div>
+                <div class="img-slot"><i class="fas fa-image"></i><span>[ PHOTO 4 ]</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG / ACTUALITÉS -->
+    <section id="blog">
+        <div class="container">
+            <div class="section-head">
+                <span>BLOG</span>
+                <h2>Actualités &amp; Actions</h2>
+            </div>
+            <div class="simple-grid">
+                <article class="quote-card">
+                    <h4>Distribution de kits à Kolwezi</h4>
+                    <p>Retour sur la dernière action de l'ONG en faveur des personnes vulnérables.</p>
+                </article>
+                <article class="quote-card">
+                    <h4>Atelier pour les filles-mères</h4>
+                    <p>Orientation, écoute et soutien pour l'autonomisation des jeunes filles-mères.</p>
+                </article>
+                <article class="quote-card">
+                    <h4>Appel aux bénévoles</h4>
+                    <p>Rejoignez l'équipe « L'amour est en action » dans la province du Lualaba.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="background: var(--charido-bg-light);">
+        <div class="container">
+            <div class="section-head">
+                <span>FAQ'S</span>
+                <h2>Questions Fréquentes</h2>
+            </div>
+            <div class="faq-item">
+                <h4>Où se situe l'O.N.G Maman Astrid Ngolu ?</h4>
+                <p>L'ONG est située dans la province du Lualaba, plus précisément dans la ville de Kolwezi (RDC).</p>
+            </div>
+            <div class="faq-item">
+                <h4>Quelle est la mission de l'ONG ?</h4>
+                <p>Soutenir les personnes en difficulté et les filles-mères, avec pour devise « L'amour est en action ».</p>
+            </div>
+            <div class="faq-item">
+                <h4>Comment apporter son aide ?</h4>
+                <p>Vous pouvez devenir donateur, bénévole ou partenaire via notre formulaire de contact.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DONATION -->
+    <section id="don" style="background: var(--charido-navy); color: #fff; text-align: center;">
+        <div class="container">
+            <div class="section-head">
+                <span style="color: var(--charido-orange);">DONATION</span>
+                <h2 style="color: #fff;">Soutenez nos actions à Kolwezi</h2>
+            </div>
+            <p style="max-width: 700px; margin: 0 auto 28px; color: #dce3ea;">
+                Votre don ou votre parrainage permet de financer l'assistance aux personnes en difficulté et aux filles-mères.
+            </p>
+            <a href="#contact" class="btn btn-orange"><i class="fas fa-hand-holding-heart"></i> Devenir Donateur / Partenaire</a>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
     <section id="contact">
         <div class="container">
             <div class="section-head">
@@ -1005,11 +1194,11 @@
                 <div>
                     <h4>Liens Rapides</h4>
                     <ul>
-                        <li><a href="#accueil">Accueil</a></li>
-                        <li><a href="#apropos">À propos</a></li>
-                        <li><a href="#programmes">Programmes</a></li>
-                        <li><a href="#equipe">Équipe dirigeante</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#accueil">HOME</a></li>
+                        <li><a href="#apropos">ABOUT</a></li>
+                        <li><a href="#don">DONATION</a></li>
+                        <li><a href="#evenements">EVENT</a></li>
+                        <li><a href="#contact">CONTACT</a></li>
                     </ul>
                 </div>
                 <div>
@@ -1023,9 +1212,9 @@
                 <div>
                     <h4>Galerie Terrain</h4>
                     <div class="gallery-mini">
-                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=300&q=70" alt="Terrain 1">
-                        <img src="https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=300&q=70" alt="Terrain 2">
-                        <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=300&q=70" alt="Terrain 3">
+                        <div class="img-slot"><i class="fas fa-image"></i></div>
+                        <div class="img-slot"><i class="fas fa-image"></i></div>
+                        <div class="img-slot"><i class="fas fa-image"></i></div>
                     </div>
                 </div>
             </div>
@@ -1043,13 +1232,29 @@
             navMenu.classList.toggle('active');
         });
 
-        document.querySelectorAll('#navMenu a').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
+        // Mobile : ouvrir/fermer les sous-menus au clic
+        document.querySelectorAll('.nav-item > a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 1060) {
+                    const parent = link.parentElement;
+                    if (parent.querySelector('.dropdown')) {
+                        e.preventDefault();
+                        parent.classList.toggle('open');
+                    }
+                }
             });
         });
 
-        // Animation des compteurs au défilement
+        document.querySelectorAll('.submenu-parent > a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 1060) {
+                    e.preventDefault();
+                    link.parentElement.classList.toggle('open');
+                }
+            });
+        });
+
+        // Animation des compteurs
         const counters = document.querySelectorAll('.stat-number');
         let countersStarted = false;
 
