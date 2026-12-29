@@ -1,1049 +1,239 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O.N.G MAMAN ASTRIDE NGOLU — L'amour est en action</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root{
-            --orange:#f46a25; --orange-dark:#d95514; --navy:#14213d;
-            --bg-light:#f7f8fa; --border:#e5e8eb; --text:#333d47;
-            --muted:#6c7a89; --white:#ffffff; --green:#2e8b57; --red:#e74c3c;
-        }
-        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-        html{scroll-behavior:smooth}
-        body{font-family:'Open Sans',sans-serif;color:var(--text);background:var(--white);line-height:1.65;overflow-x:hidden}
-        h1,h2,h3,h4{font-family:'Montserrat',sans-serif;color:var(--navy);font-weight:700}
-        a{text-decoration:none;color:inherit}
-        button{font-family:inherit;cursor:pointer}
-        .container{max-width:1220px;margin:0 auto;padding:0 20px}
-
-        /* SITE PUBLIC */
-        #sitePublic{display:block}
-
-        header{background:var(--white);box-shadow:0 4px 18px rgba(20,33,61,.08);position:sticky;top:0;z-index:1000}
-        .navbar{display:flex;align-items:center;justify-content:space-between;min-height:84px;gap:16px}
-        .brand{display:flex;align-items:center;gap:12px}
-        .brand-logo{width:56px;height:56px;border-radius:50%;border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;background:var(--bg-light);color:var(--orange);font-size:1.3rem;overflow:hidden}
-        .brand-logo img{width:100%;height:100%;object-fit:cover}
-        .brand-title{font-family:'Montserrat',sans-serif;font-weight:800;font-size:.98rem;line-height:1.15;color:var(--navy)}
-        .brand-title span{display:block;font-size:.7rem;font-weight:700;color:var(--orange);letter-spacing:.6px}
-
-        .nav-menu{display:flex;list-style:none;align-items:center;gap:6px}
-        .nav-item{position:relative}
-        .nav-item > a{font-family:'Montserrat',sans-serif;font-size:.84rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:30px 12px;display:inline-flex;align-items:center;gap:6px;color:#1c1c1c;transition:color .25s;cursor:pointer}
-        .nav-item > a i{font-size:.68rem;transition:transform .25s}
-        .nav-item:hover > a,.nav-item.active > a{color:var(--orange)}
-        .nav-item:hover > a i{transform:rotate(180deg)}
-
-        .dropdown{position:absolute;top:100%;left:0;min-width:225px;background:var(--white);box-shadow:0 12px 30px rgba(0,0,0,.14);list-style:none;padding:12px 0;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .22s ease;z-index:1200}
-        .nav-item:hover > .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
-        .dropdown li a{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;font-family:'Montserrat',sans-serif;font-size:.84rem;font-weight:700;text-transform:uppercase;color:#4a4a4a;transition:color .2s}
-        .dropdown li a:hover{color:var(--orange)}
-        .submenu-parent{position:relative}
-        .submenu-parent > .dropdown{top:-12px;left:100%;margin-left:2px}
-        .submenu-parent:hover > .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
-
-        .search-btn{width:44px;height:44px;border-radius:50%;background:var(--white);box-shadow:0 4px 14px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;color:#333;font-size:1rem;cursor:pointer;transition:all .25s;flex-shrink:0}
-        .search-btn:hover{background:var(--orange);color:var(--white)}
-        .menu-toggle{display:none;font-size:1.45rem;color:var(--navy);cursor:pointer}
-
-        .hero{position:relative;min-height:560px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(20,33,61,.92) 0%,rgba(20,33,61,.68) 60%,rgba(20,33,61,.45) 100%);color:var(--white);padding:80px 0}
-        .hero-bg-slot{position:absolute;inset:0;z-index:-1;opacity:.35;background:linear-gradient(135deg,#2b3a4a,#14213d);display:flex;align-items:center;justify-content:center;color:#8fa1b5;font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:2px}
-        .hero-box{max-width:700px}
-        .hero-tag{display:inline-block;background:rgba(244,106,37,.25);border-left:4px solid var(--orange);padding:6px 14px;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
-        .hero h1{color:var(--white);font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.12;margin-bottom:18px}
-        .hero p{font-size:1.08rem;color:#eef2f6;margin-bottom:28px}
-        .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:5px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.9rem;border:none;cursor:pointer;transition:all .25s ease}
-        .btn-orange{background:var(--orange);color:var(--white)}
-        .btn-orange:hover{background:var(--orange-dark);transform:translateY(-2px)}
-        .btn-outline{border:2px solid var(--white);color:var(--white);background:transparent;margin-left:10px}
-        .btn-outline:hover{background:var(--white);color:var(--navy)}
-
-        section{padding:80px 0}
-        .section-head{text-align:center;max-width:680px;margin:0 auto 48px}
-        .section-head span{color:var(--orange);font-family:'Montserrat',sans-serif;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:1.2px}
-        .section-head h2{font-size:2.1rem;margin-top:6px}
-
-        .img-slot{background:linear-gradient(135deg,#e9eef5,#d7dfea);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--navy);font-family:'Montserrat',sans-serif;font-weight:700;font-size:.85rem;text-align:center;gap:8px;border:2px dashed #b9c5d4;overflow:hidden}
-        .img-slot i{font-size:1.8rem;color:var(--orange)}
-
-        .causes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
-        .cause-card{background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(20,33,61,.06);display:flex;flex-direction:column}
-        .cause-card .img-slot{width:100%;height:210px;border:none;border-bottom:2px dashed #b9c5d4}
-        .cause-card img{width:100%;height:210px;object-fit:cover}
-        .cause-body{padding:24px;flex:1;display:flex;flex-direction:column}
-        .cause-body h3{font-size:1.2rem;margin-bottom:10px}
-        .cause-body p{color:var(--muted);font-size:.94rem;margin-bottom:18px;flex:1}
-        .progress-bar{height:8px;background:#e9ecef;border-radius:4px;overflow:hidden;margin-bottom:18px}
-        .progress-fill{height:100%;background:var(--orange)}
-
-        .about-section{background:var(--bg-light)}
-        .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
-        .about-media{position:relative}
-        .about-media .img-slot,.about-media img{width:100%;height:380px;border-radius:10px;object-fit:cover;box-shadow:0 14px 30px rgba(20,33,61,.12)}
-        .about-badge{position:absolute;bottom:20px;left:20px;background:var(--orange);color:var(--white);padding:14px 18px;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.9rem}
-        .about-content h2{font-size:2rem;margin-bottom:14px}
-        .about-content p{margin-bottom:14px}
-        .about-quote{border-left:4px solid var(--orange);background:var(--white);padding:14px 18px;margin:18px 0 24px;font-weight:600;color:var(--navy)}
-
-        .stats-band{background:var(--orange);color:var(--white);padding:62px 0}
-        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;text-align:center}
-        .stat-box i{font-size:2.3rem;margin-bottom:10px}
-        .stat-number{font-family:'Montserrat',sans-serif;font-size:2.4rem;font-weight:800;line-height:1.1}
-        .stat-label{margin-top:6px;font-size:.96rem;font-weight:600}
-
-        .events-list{display:grid;gap:20px}
-        .event-row{display:grid;grid-template-columns:110px 1fr auto;gap:24px;align-items:center;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:20px 24px}
-        .event-date{background:var(--navy);color:var(--white);text-align:center;padding:12px 8px;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700}
-        .event-date strong{display:block;font-size:1.6rem;color:var(--orange);line-height:1}
-        .event-meta{font-size:.86rem;color:var(--muted);margin-top:6px}
-
-        .team-section{background:var(--bg-light)}
-        .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;max-width:820px;margin:0 auto}
-        .team-card{background:var(--white);border-radius:8px;padding:32px 24px;text-align:center;border-bottom:4px solid var(--orange);box-shadow:0 6px 20px rgba(20,33,61,.06)}
-        .team-avatar{width:86px;height:86px;border-radius:50%;margin:0 auto 16px;background:var(--bg-light);border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--navy);overflow:hidden}
-        .team-avatar img{width:100%;height:100%;object-fit:cover}
-        .team-role{color:var(--orange);font-family:'Montserrat',sans-serif;font-weight:700;font-size:.85rem;text-transform:uppercase;margin-top:4px}
-
-        .simple-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
-        .quote-card{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--orange);padding:24px;border-radius:6px;box-shadow:0 5px 16px rgba(0,0,0,.05)}
-        .quote-card p{font-style:italic;margin-bottom:12px}
-        .gallery-slot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-        .gallery-slot-grid .img-slot,.gallery-slot-grid img,.gallery-slot-grid video{height:180px;border-radius:8px;width:100%;object-fit:cover}
-        .faq-item{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:18px 22px;margin-bottom:14px}
-        .faq-item h4{font-size:1rem;margin-bottom:6px}
-        .faq-item p{font-size:.93rem;color:var(--muted)}
-
-        .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:36px}
-        .contact-card,.form-card{background:var(--bg-light);padding:32px;border-radius:8px;border:1px solid var(--border)}
-        .contact-item{display:flex;gap:14px;margin-bottom:18px}
-        .contact-item i{color:var(--orange);font-size:1.2rem;margin-top:3px}
-        .form-card form{display:grid;gap:14px}
-        .form-card input,.form-card select,.form-card textarea{width:100%;padding:13px 15px;border:1px solid #cfd6de;border-radius:5px;font-family:inherit;font-size:.95rem;background:var(--white)}
-
-        footer{background:#0d1629;color:#c8d2dc;padding:64px 0 0}
-        .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px;margin-bottom:36px}
-        footer h4{color:var(--white);margin-bottom:16px;font-size:1.05rem}
-        footer ul{list-style:none}
-        footer li{margin-bottom:10px;font-size:.92rem}
-        footer a:hover{color:var(--orange)}
-        .gallery-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-        .gallery-mini .img-slot,.gallery-mini img{width:100%;height:64px;border-radius:4px;object-fit:cover}
-
-        .bottom-bar{background:#081020;color:#dce3ea;font-size:.85rem;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
-        .bottom-bar-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-        .bottom-bar-left,.bottom-bar-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-        .bottom-bar i{color:var(--orange);margin-right:6px}
-        .bottom-bar-socials a{margin-left:12px;color:#dce3ea;transition:color .25s}
-        .bottom-bar-socials a:hover{color:var(--orange)}
-        .footer-bottom{text-align:center;padding:14px 0;font-size:.85rem;border-top:1px solid rgba(255,255,255,.08)}
-
-        /* ADMIN */
-        #adminApp{display:none;min-height:100vh;background:#f4f6f9}
-        .login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#14213d,#2b3a4a)}
-        .login-box{background:var(--white);padding:40px;border-radius:10px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
-        .login-box h2{margin-bottom:8px}
-        .login-box p{color:var(--muted);margin-bottom:24px;font-size:.9rem}
-        .login-box input{width:100%;padding:13px;margin-bottom:14px;border:1px solid var(--border);border-radius:6px;font-family:inherit}
-        .login-box button{width:100%;padding:14px;background:var(--orange);color:#fff;border:none;border-radius:6px;font-weight:700;font-family:'Montserrat',sans-serif}
-        .login-box .back-link{display:block;text-align:center;margin-top:14px;font-size:.85rem;color:var(--muted)}
-
-        .admin-layout{display:none;min-height:100vh}
-        .sidebar{width:250px;background:var(--navy);color:#c8d2dc;position:fixed;top:0;left:0;bottom:0;padding:24px 0;overflow-y:auto;z-index:500}
-        .sidebar h3{color:#fff;padding:0 22px 20px;font-size:1.05rem;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:16px}
-        .sidebar ul{list-style:none}
-        .sidebar li a{display:flex;align-items:center;gap:12px;padding:12px 22px;font-size:.92rem;transition:.2s;cursor:pointer}
-        .sidebar li a:hover,.sidebar li a.active{background:rgba(244,106,37,.2);color:var(--orange);border-left:3px solid var(--orange)}
-        .sidebar li a i{width:18px;text-align:center}
-        .main{margin-left:250px;padding:30px}
-        .topbar-admin{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-        .topbar-admin h1{font-size:1.6rem}
-        .logout-btn{background:var(--red);color:#fff;border:none;padding:9px 18px;border-radius:6px;font-weight:600;font-size:.85rem}
-        .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:30px}
-        .stat-card{background:var(--white);border-radius:8px;padding:22px;border-left:4px solid var(--orange);box-shadow:0 4px 14px rgba(0,0,0,.05)}
-        .stat-card h4{font-size:.8rem;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-        .stat-card .num{font-size:2rem;font-weight:800;color:var(--navy);font-family:'Montserrat',sans-serif}
-        .stat-card:nth-child(2){border-left-color:#2e8b57}
-        .stat-card:nth-child(3){border-left-color:#2980b9}
-        .stat-card:nth-child(4){border-left-color:#8e44ad}
-        .panel{background:var(--white);border-radius:8px;padding:26px;box-shadow:0 4px 14px rgba(0,0,0,.05);margin-bottom:26px;display:none}
-        .panel.active{display:block}
-        .panel h2{margin-bottom:18px;font-size:1.25rem}
-        table{width:100%;border-collapse:collapse;font-size:.9rem}
-        th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--border)}
-        th{background:var(--bg-light);font-family:'Montserrat',sans-serif;font-size:.78rem;text-transform:uppercase;color:var(--muted)}
-        .btn-sm{padding:6px 12px;border:none;border-radius:4px;font-size:.78rem;font-weight:600;margin-right:4px}
-        .btn-edit{background:#3498db;color:#fff}
-        .btn-del{background:var(--red);color:#fff}
-        .btn-green{background:var(--green);color:#fff}
-        .form-inline{display:grid;gap:12px;margin-bottom:20px}
-        .form-inline input,.form-inline select,.form-inline textarea{padding:11px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:.92rem}
-        .form-inline button{background:var(--orange);color:#fff;border:none;padding:12px;border-radius:6px;font-weight:700;font-family:'Montserrat',sans-serif}
-        .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:18px}
-        .media-item{background:var(--bg-light);border-radius:6px;overflow:hidden;border:1px solid var(--border)}
-        .media-item img,.media-item video{width:100%;height:120px;object-fit:cover;display:block}
-        .media-item .info{padding:8px;font-size:.75rem}
-        .media-item button{width:100%;margin-top:6px}
-        .msg-err{color:var(--red);font-size:.9rem;margin-top:10px}
-
-        @media (max-width:1060px){
-            .menu-toggle{display:block}
-            .nav-menu{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--white);flex-direction:column;align-items:flex-start;padding:16px 24px 22px;box-shadow:0 14px 28px rgba(0,0,0,.14)}
-            .nav-menu.active{display:flex}
-            .nav-item{width:100%;border-bottom:1px solid var(--border)}
-            .nav-item > a{padding:14px 0;width:100%;justify-content:space-between}
-            .dropdown{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;display:none;padding:6px 0 8px 16px;min-width:100%}
-            .nav-item.open > .dropdown{display:block}
-            .submenu-parent > .dropdown{left:0;margin-left:0}
-            .submenu-parent.open > .dropdown{display:block}
-            .sidebar{width:100%;position:static}
-            .main{margin-left:0}
-        }
-        @media (max-width:900px){
-            .about-grid,.contact-grid{grid-template-columns:1fr}
-            .event-row{grid-template-columns:1fr}
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O.N.G Maman Astride Ngolu — L'amour est en action</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Open Sans',sans-serif;color:#333d47;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Montserrat,sans-serif;color:var(--navy);line-height:1.25;margin-bottom:10px}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}img,video{max-width:100%}
+.container{max-width:1220px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 4px 18px #0001}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:86px}
+.brand{font:800 .95rem Montserrat,sans-serif;color:var(--navy)}.brand small{display:block;color:var(--orange)}
+.nav-menu{display:flex;list-style:none;margin-left:auto}.nav-item{position:relative}
+.nav-item>a,.dropdown a{display:block;padding:10px;font:700 .8rem Montserrat,sans-serif}
+.nav-menu a:hover{color:var(--orange)}
+.dropdown{display:none;position:absolute;top:100%;left:0;min-width:190px;background:#fff;list-style:none;box-shadow:0 10px 25px #0002}
+.nav-item:hover>.dropdown,.nav-item.open>.dropdown{display:block}
+.search-btn,#menuToggle{border:0;background:#f7f8fa;border-radius:50%;width:42px;height:42px;flex-shrink:0}#menuToggle{display:none}
+section{padding:70px 0}.alt{background:#f7f8fa}
+.hero{position:relative;min-height:560px;display:flex;align-items:center;color:#fff}.hero .container{width:100%}.hero-box{max-width:700px}
+.hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem)}
+.hero-tag{font-weight:700;border-left:4px solid var(--orange);padding-left:12px;margin-bottom:16px}
+.btn{display:inline-block;border:0;border-radius:5px;padding:12px 22px;margin:14px 8px 0 0;font:700 .9rem Montserrat,sans-serif}
+.btn-orange{background:var(--orange);color:#fff}.btn-outline{border:2px solid #fff}
+.section-head{text-align:center;margin-bottom:36px}.section-head span{color:var(--orange);font-weight:700}
+.causes-grid,.simple-grid,.team-grid,.stats-grid,.footer-grid,.gallery-slot-grid,.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.cause-card,.quote-card,.team-card,.faq-item,.event-row{background:#fff;border:1px solid #e5e8eb;border-radius:8px;overflow:hidden}
+.cause-body,.quote-card,.faq-item{padding:22px}.cause-card>img,.cause-card>video{width:100%;height:220px;object-fit:cover}
+.progress-bar{height:8px;background:#e9ecef}.progress-fill{height:100%}
+.about-badge{background:var(--orange);color:#fff;padding:30px;border-radius:8px;align-self:center;font-weight:700;text-align:center}
+.stats-band{color:#fff;text-align:center}.stat-number{font:800 2.4rem Montserrat,sans-serif}
+.event-row{display:flex;flex-wrap:wrap;gap:22px;align-items:center;padding:18px;margin-bottom:16px}.event-row>div:nth-child(2){flex:1;min-width:200px}
+.event-date{background:var(--navy);color:#fff;border-radius:6px;padding:10px;text-align:center;min-width:95px}.event-date strong{display:block;font-size:1.6rem;color:var(--orange)}
+.team-card{text-align:center;padding:26px;border-bottom:4px solid}
+.team-avatar{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;overflow:hidden;background:#eee;font-size:2.4rem;display:flex;align-items:center;justify-content:center}.team-avatar img{width:100%;height:100%;object-fit:cover}
+.gallery-slot-grid img,.gallery-slot-grid video{width:100%;height:200px;object-fit:cover;border-radius:8px}.gallery-slot-grid audio{width:100%}
+.faq-item{margin-bottom:12px}
+input,select,textarea{width:100%;padding:12px;margin-bottom:12px;border:1px solid #cfd6de;border-radius:6px;font:inherit}
+footer{color:#c8d2dc;padding:50px 0 0}footer h4{color:#fff}footer a{display:block}
+#footerGallery{display:flex;gap:8px}#footerGallery img{width:31%;height:64px;object-fit:cover}
+.bottom-bar{padding:18px;text-align:center;margin-top:30px}.bottom-bar a{display:inline-block;margin:0 10px}
+#adminApp{display:none;min-height:100vh;background:#f4f6f9}
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy);padding:20px}
+.login-box{background:#fff;padding:32px;border-radius:10px;width:100%;max-width:400px}.msg-err{color:#c0392b}
+.admin-layout{display:none}.sidebar{position:fixed;top:0;bottom:0;width:240px;overflow:auto;color:#fff;padding:20px 0}
+.sidebar ul{list-style:none}.sidebar a{display:block;padding:11px 22px;cursor:pointer}.sidebar a.active,.sidebar a:hover{color:var(--orange)}
+.main{margin-left:240px;padding:28px}.topbar-admin{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logout-btn,.btn-sm{border:0;border-radius:5px;padding:7px 12px;margin:3px}.logout-btn,.btn-del{background:#e74c3c;color:#fff}.btn-edit{background:var(--blue);color:#fff}
+.panel{background:#fff;padding:22px;border-radius:8px;overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border-bottom:1px solid #e5e8eb;padding:9px;text-align:left}
+@media(max-width:1060px){#menuToggle{display:block}.nav-menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:14px;max-height:75vh;overflow:auto}.nav-menu.active{display:flex}.nav-item:hover>.dropdown{display:none}.nav-item.open>.dropdown{display:block;position:static}}
+@media(max-width:800px){.sidebar{position:static;width:100%}.main{margin:0;padding:14px}.brand{font-size:.75rem}}
+</style>
 </head>
 <body>
-
-<!-- ================= SITE PUBLIC ================= -->
 <div id="sitePublic">
-    <header>
-        <div class="container navbar">
-            <a href="#accueil" class="brand">
-                <div class="brand-logo"><i class="fas fa-hands-helping"></i></div>
-                <div class="brand-title">
-                    O.N.G MAMAN ASTRIDE NGOLU
-                    <span>LUALABA • KOLWEZI (RDC)</span>
-                </div>
-            </a>
-            <ul class="nav-menu" id="navMenu">
-                <li class="nav-item">
-                    <a href="#accueil">HOME <i class="fas fa-chevron-down"></i></a>
-                    <ul class="dropdown">
-                        <li class="active"><a href="#accueil">HOME MAIN</a></li>
-                        <li><a href="#programmes">HOME-LANDING</a></li>
-                        <li><a href="#evenements">HOME-VIDEO</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item"><a href="#apropos">ABOUT</a></li>
-                <li class="nav-item"><a href="#don">DONATION</a></li>
-                <li class="nav-item"><a href="#evenements">EVENT</a></li>
-                <li class="nav-item">
-                    <a href="#services">PAGE <i class="fas fa-chevron-down"></i></a>
-                    <ul class="dropdown">
-                        <li><a href="#services">SERVICE</a></li>
-                        <li class="submenu-parent">
-                            <a href="#galerie">GALLERY <i class="fas fa-chevron-down" style="font-size:.65rem;"></i></a>
-                            <ul class="dropdown">
-                                <li><a href="#galerie">GALLERY GRID</a></li>
-                                <li><a href="#galerie">GALLERY MASONRY</a></li>
-                            </ul>
-                        </li>
-                        <li><a href="#temoignages">TESTIMONIAL</a></li>
-                        <li><a href="#equipe">TEAM</a></li>
-                        <li><a href="#faq">FAQ'S</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item">
-                    <a href="#blog">BLOG <i class="fas fa-chevron-down"></i></a>
-                    <ul class="dropdown">
-                        <li><a href="#blog">BLOG LEFT SIDEBAR</a></li>
-                        <li><a href="#blog">BLOG RIGHT SIDEBAR</a></li>
-                        <li><a href="#blog">BLOG RIGHT 2COLUMN</a></li>
-                        <li><a href="#blog">BLOG LEFT 2COLUMN</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item"><a href="#contact">CONTACT</a></li>
-                <li class="nav-item"><a href="#admin" onclick="openAdminView()" style="color:var(--orange);">ADMIN</a></li>
-            </ul>
-            <div class="search-btn" title="Rechercher"><i class="fas fa-search"></i></div>
-            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
-        </div>
-    </header>
-
-    <section class="hero" id="accueil">
-        <div class="hero-bg-slot"><span>[ IMAGE DE FOND HERO ]</span></div>
-        <div class="container">
-            <div class="hero-box">
-                <div class="hero-tag">START DONATE CHARITY FUNDRAISING</div>
-                <h1 id="heroTitre">L'amour est en action</h1>
-                <p id="heroTexte">Soutenir les personnes en difficulté et les filles-mères dans la province du Lualaba, ville de Kolwezi, avec dignité, solidarité et accompagnement durable.</p>
-                <a href="#don" class="btn btn-orange"><i class="fas fa-hand-holding-heart"></i> Faire un don</a>
-                <a href="#apropos" class="btn btn-outline">Découvrir l'ONG</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="services">
-        <div class="container">
-            <div class="section-head"><span>Nos Missions</span><h2>Programmes &amp; Services de Solidarité</h2></div>
-            <div class="causes-grid" id="programsGrid"></div>
-        </div>
-    </section>
-
-    <section class="about-section" id="apropos">
-        <div class="container about-grid">
-            <div class="about-media">
-                <div class="img-slot"><i class="fas fa-image"></i><span>[ PHOTO À PROPOS — KOLWEZI ]</span></div>
-                <div class="about-badge">Kolwezi • Province du Lualaba</div>
-            </div>
-            <div class="about-content">
-                <span style="color:var(--orange);font-weight:700;font-family:'Montserrat',sans-serif;font-size:.85rem;text-transform:uppercase;">À propos de notre ONG</span>
-                <h2>O.N.G MAMAN ASTRIDE NGOLU</h2>
-                <p id="aboutTexte">Implantée dans la province du Lualaba, dans la ville de Kolwezi en République Démocratique du Congo, l'O.N.G Maman Astrid Ngolu agit pour protéger et soutenir les personnes en difficulté ainsi que les filles-mères.</p>
-                <div class="about-quote">
-                    « <span id="sloganTxt">L'amour est en action</span> » — Présidence : <span id="presidentTxt">Ibrahim Malango Fukushima</span> • Vice-Présidence : <span id="viceTxt">Yannick NGOIE RK</span>.
-                </div>
-                <a href="#contact" class="btn btn-orange">Devenir partenaire</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="stats-band" id="impact">
-        <div class="container stats-grid">
-            <div class="stat-box"><i class="fas fa-hand-holding-heart"></i><div class="stat-number" data-target="1250">0</div><div class="stat-label">Personnes accompagnées</div></div>
-            <div class="stat-box"><i class="fas fa-female"></i><div class="stat-number" data-target="420">0</div><div class="stat-label">Filles-mères soutenues</div></div>
-            <div class="stat-box"><i class="fas fa-users"></i><div class="stat-number" data-target="85">0</div><div class="stat-label">Bénévoles &amp; relais locaux</div></div>
-            <div class="stat-box"><i class="fas fa-map-marked-alt"></i><div class="stat-number" data-target="100">0</div><div class="stat-label">% Engagement à Kolwezi</div></div>
-        </div>
-    </section>
-
-    <section id="evenements">
-        <div class="container">
-            <div class="section-head"><span>Agenda Solidaire</span><h2>Prochaines Actions sur le Terrain</h2></div>
-            <div class="events-list" id="eventsList"></div>
-        </div>
-    </section>
-
-    <section class="team-section" id="equipe">
-        <div class="container">
-            <div class="section-head"><span>Gouvernance • TEAM</span><h2>Équipe Dirigeante</h2></div>
-            <div class="team-grid" id="teamGrid"></div>
-        </div>
-    </section>
-
-    <section id="temoignages">
-        <div class="container">
-            <div class="section-head"><span>TESTIMONIAL</span><h2>Paroles de Bénéficiaires</h2></div>
-            <div class="simple-grid">
-                <div class="quote-card"><p>« Grâce au soutien de l'O.N.G, j'ai pu recevoir des conseils et un accompagnement pour ma reconstruction. »</p><strong>— Fille-mère accompagnée, Kolwezi</strong></div>
-                <div class="quote-card"><p>« L'amour est en action : leur équipe est toujours présente pour les familles en difficulté. »</p><strong>— Habitant de Kolwezi, Lualaba</strong></div>
-                <div class="quote-card"><p>« Un accompagnement humain et solidaire qui redonne espoir. »</p><strong>— Partenaire local</strong></div>
-            </div>
-        </div>
-    </section>
-
-    <section id="galerie" style="background:var(--bg-light);">
-        <div class="container">
-            <div class="section-head"><span>GALLERY</span><h2>Galerie Terrain (Photos &amp; Vidéos)</h2></div>
-            <div class="gallery-slot-grid" id="galleryGrid"></div>
-        </div>
-    </section>
-
-    <section id="blog">
-        <div class="container">
-            <div class="section-head"><span>BLOG</span><h2>Actualités &amp; Actions</h2></div>
-            <div class="simple-grid">
-                <article class="quote-card"><h4>Distribution de kits à Kolwezi</h4><p>Retour sur la dernière action de l'ONG en faveur des personnes vulnérables.</p></article>
-                <article class="quote-card"><h4>Atelier pour les filles-mères</h4><p>Orientation, écoute et soutien pour l'autonomisation des jeunes filles-mères.</p></article>
-                <article class="quote-card"><h4>Appel aux bénévoles</h4><p>Rejoignez l'équipe « L'amour est en action » dans la province du Lualaba.</p></article>
-            </div>
-        </div>
-    </section>
-
-    <section id="faq" style="background:var(--bg-light);">
-        <div class="container">
-            <div class="section-head"><span>FAQ'S</span><h2>Questions Fréquentes</h2></div>
-            <div class="faq-item"><h4>Où se situe l'O.N.G Maman Astrid Ngolu ?</h4><p>L'ONG est située dans la province du Lualaba, plus précisément dans la ville de Kolwezi (RDC).</p></div>
-            <div class="faq-item"><h4>Quelle est la mission de l'ONG ?</h4><p>Soutenir les personnes en difficulté et les filles-mères, avec pour devise « L'amour est en action ».</p></div>
-            <div class="faq-item"><h4>Comment apporter son aide ?</h4><p>Vous pouvez devenir donateur, bénévole ou partenaire via notre formulaire de contact.</p></div>
-        </div>
-    </section>
-
-    <section id="don" style="background:var(--navy);color:#fff;text-align:center;">
-        <div class="container">
-            <div class="section-head"><span style="color:var(--orange);">DONATION</span><h2 style="color:#fff;">Soutenez nos actions à Kolwezi</h2></div>
-            <p style="max-width:700px;margin:0 auto 28px;color:#dce3ea;">Votre don ou votre parrainage permet de financer l'assistance aux personnes en difficulté et aux filles-mères.</p>
-            <a href="#contact" class="btn btn-orange"><i class="fas fa-hand-holding-heart"></i> Devenir Donateur / Partenaire</a>
-        </div>
-    </section>
-
-    <section id="contact">
-        <div class="container">
-            <div class="section-head"><span>Rejoignez l'Action</span><h2>Contact &amp; Soutien</h2></div>
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <h3 style="margin-bottom:20px;">Coordonnées de l'ONG</h3>
-                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><strong>Adresse :</strong><br><span id="adresseTxt">Ville de Kolwezi, Province du Lualaba, RDC</span></div></div>
-                    <div class="contact-item"><i class="fas fa-user"></i><div><strong>Président National :</strong><br><span id="presidentTxt2">Ibrahim Malango Fukushima</span></div></div>
-                    <div class="contact-item"><i class="fas fa-user-check"></i><div><strong>Vice-Président :</strong><br><span id="viceTxt2">Yannick NGOIE RK</span></div></div>
-                    <div class="contact-item"><i class="fas fa-envelope"></i><div><strong>Email :</strong><br><span id="emailTxt">contact@ongmamanastridngolu.org</span></div></div>
-                </div>
-                <div class="form-card">
-                    <form id="contactForm">
-                        <input type="text" id="cNom" placeholder="Votre nom complet" required>
-                        <input type="email" id="cEmail" placeholder="Votre adresse e-mail" required>
-                        <select id="cMotif" required>
-                            <option value="">Motif de contact...</option>
-                            <option value="don">Faire un don / Parrainage</option>
-                            <option value="benevole">Devenir bénévole</option>
-                            <option value="partenariat">Partenariat institutionnel</option>
-                        </select>
-                        <textarea rows="5" id="cMessage" placeholder="Votre message pour l'O.N.G Maman Astrid Ngolu..." required></textarea>
-                        <button type="submit" class="btn btn-orange"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <h4>O.N.G MAMAN ASTRIDE NGOLU</h4>
-                    <p style="font-size:.92rem;">« L'amour est en action » — Soutien aux personnes en difficulté et aux filles-mères à Kolwezi, Lualaba.</p>
-                </div>
-                <div>
-                    <h4>Liens Rapides</h4>
-                    <ul>
-                        <li><a href="#accueil">HOME</a></li>
-                        <li><a href="#apropos">ABOUT</a></li>
-                        <li><a href="#don">DONATION</a></li>
-                        <li><a href="#evenements">EVENT</a></li>
-                        <li><a href="#contact">CONTACT</a></li>
-                        <li><a href="#admin" onclick="openAdminView()">ESPACE ADMIN</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Direction &amp; Zone</h4>
-                    <ul>
-                        <li><i class="fas fa-map-marker-alt"></i> Kolwezi, Lualaba, RDC</li>
-                        <li><i class="fas fa-user"></i> Ibrahim Malango Fukushima</li>
-                        <li><i class="fas fa-user"></i> Yannick NGOIE RK</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Galerie Terrain</h4>
-                    <div class="gallery-mini" id="footerGallery">
-                        <div class="img-slot"><i class="fas fa-image"></i></div>
-                        <div class="img-slot"><i class="fas fa-image"></i></div>
-                        <div class="img-slot"><i class="fas fa-image"></i></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bottom-bar">
-                <div class="bottom-bar-inner">
-                    <div class="bottom-bar-left">
-                        <span><i class="fas fa-heart"></i> L'amour est en action</span>
-                        <span><i class="far fa-clock"></i> Lun - Sam : 08h00 - 17h00</span>
-                        <span><i class="fas fa-map-marker-alt"></i> Kolwezi, Province du Lualaba, RDC</span>
-                    </div>
-                    <div class="bottom-bar-right">
-                        <span><i class="far fa-envelope"></i> contact@ongmamanastridngolu.org</span>
-                        <div class="bottom-bar-socials">
-                            <a href="#contact" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#contact" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                            <a href="#contact" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">&copy; 2026 O.N.G MAMAN ASTRIDE NGOLU — Tous droits réservés.</div>
-        </div>
-    </footer>
+<header><div class="container navbar">
+<a href="#accueil" class="brand">O.N.G MAMAN ASTRIDE NGOLU<small>LUALABA • KOLWEZI (RDC)</small></a>
+<ul class="nav-menu" id="navMenu">
+<li class="nav-item"><a href="#accueil">HOME</a></li>
+<li class="nav-item"><a href="#apropos">ABOUT</a></li>
+<li class="nav-item"><a href="#don">DONATION</a></li>
+<li class="nav-item"><a href="#evenements">EVENT</a></li>
+<li class="nav-item"><a href="#services">PAGE ▾</a><ul class="dropdown"><li><a href="#services">SERVICE</a></li><li><a href="#galerie">GALLERY</a></li><li><a href="#temoignages">TESTIMONIAL</a></li><li><a href="#equipe">TEAM</a></li><li><a href="#faq">FAQ'S</a></li></ul></li>
+<li class="nav-item"><a href="#blog">BLOG</a></li>
+<li class="nav-item"><a href="#contact">CONTACT</a></li>
+<li class="nav-item"><a href="#admin" onclick="openAdminView()">ADMIN</a></li>
+</ul>
+<button class="search-btn" title="Rechercher">🔍</button><button id="menuToggle" aria-label="Menu">☰</button>
+</div></header>
+<section class="hero" id="accueil"><div class="hero-bg-slot"></div><div class="container"><div class="hero-box">
+<div class="hero-tag">Faites un don solidaire</div>
+<h1 id="heroTitre">L'amour est en action</h1>
+<p id="heroTexte">Soutenir les personnes en difficulté et les filles-mères à Kolwezi, province du Lualaba, avec dignité et solidarité.</p>
+<a href="#don" class="btn btn-orange">Faire un don</a><a href="#apropos" class="btn btn-outline">Découvrir l'ONG</a>
+</div></div></section>
+<section id="services"><div class="container"><div class="section-head"><span>Nos missions</span><h2>Programmes et services de solidarité</h2></div><div class="causes-grid" id="programsGrid"><p>Les programmes seront bientôt publiés.</p></div></div></section>
+<section class="alt" id="apropos"><div class="container two"><div class="about-badge">Kolwezi • Province du Lualaba</div><div>
+<h2>À propos de notre ONG</h2>
+<p id="aboutTexte">Implantée à Kolwezi en République Démocratique du Congo, l'O.N.G Maman Astride Ngolu protège et soutient les personnes en difficulté et les filles-mères.</p>
+<p>« <span id="sloganTxt">L'amour est en action</span> »</p>
+<p><strong>Président :</strong> <span id="presidentTxt">Ibrahim Malango Fukushima</span></p>
+<p><strong>Vice-Président :</strong> <span id="viceTxt">Yannick NGOIE RK</span></p>
+<a href="#contact" class="btn btn-orange">Devenir partenaire</a></div></div></section>
+<section class="stats-band"><div class="container stats-grid">
+<div><div class="stat-number" data-target="1250">0</div><div class="stat-label">Personnes accompagnées</div></div>
+<div><div class="stat-number" data-target="420">0</div><div class="stat-label">Filles-mères soutenues</div></div>
+<div><div class="stat-number" data-target="85">0</div><div class="stat-label">Bénévoles et relais locaux</div></div>
+<div><div class="stat-number" data-target="100">0</div><div class="stat-label">% d'engagement à Kolwezi</div></div>
+</div></section>
+<section id="evenements"><div class="container"><div class="section-head"><h2>Prochaines actions sur le terrain</h2></div><div id="eventsList"><p>Aucun événement annoncé pour le moment.</p></div></div></section>
+<section class="alt" id="equipe"><div class="container"><div class="section-head"><h2>Équipe dirigeante</h2></div><div class="team-grid" id="teamGrid"></div></div></section>
+<section id="temoignages"><div class="container"><div class="section-head"><h2>Paroles de bénéficiaires</h2></div><div class="simple-grid"><p>Les témoignages seront bientôt publiés.</p></div></div></section>
+<section class="alt" id="galerie"><div class="container"><div class="section-head"><h2>Galerie terrain</h2></div><div class="gallery-slot-grid" id="galleryGrid"><p>Les photos et vidéos seront bientôt publiées.</p></div></div></section>
+<section id="blog"><div class="container"><div class="section-head"><h2>Actualités et actions</h2></div><div class="simple-grid"><p>Les actualités seront bientôt publiées.</p></div></div></section>
+<section class="alt" id="faq"><div class="container"><div class="section-head"><h2>Questions fréquentes</h2></div>
+<div class="faq-item"><h4>Où se situe l'ONG ?</h4><p>À Kolwezi, province du Lualaba (RDC).</p></div>
+<div class="faq-item"><h4>Comment apporter son aide ?</h4><p>Devenez donateur, bénévole ou partenaire via le formulaire de contact.</p></div></div></section>
+<section id="don"><div class="container section-head"><h2>Soutenez nos actions à Kolwezi</h2><p>Votre don finance l'assistance aux personnes en difficulté et aux filles-mères.</p><a href="#contact" class="btn btn-orange" onclick="cMotif.value='don'">Devenir donateur</a></div></section>
+<section class="alt" id="contact"><div class="container two"><div>
+<h2>Coordonnées de l'ONG</h2>
+<p><strong>Adresse :</strong> <span id="adresseTxt">Kolwezi, Province du Lualaba, RDC</span></p>
+<p><strong>Président :</strong> <span id="presidentTxt2">Ibrahim Malango Fukushima</span></p>
+<p><strong>Vice-Président :</strong> <span id="viceTxt2">Yannick NGOIE RK</span></p>
+<p><strong>E-mail :</strong> <span id="emailTxt">contact@ongmamanastridngolu.org</span></p>
+<p><strong>Horaires :</strong> <span>Lun - Sam, 08h00 - 17h00</span></p></div>
+<form id="contactForm"><input id="cNom" placeholder="Votre nom complet" required><input type="email" id="cEmail" placeholder="Votre e-mail" required>
+<select id="cMotif" required><option value="">Motif de contact</option><option value="don">Don / Parrainage</option><option value="benevole">Devenir bénévole</option><option value="partenariat">Partenariat</option></select>
+<textarea rows="5" id="cMessage" placeholder="Votre message" required></textarea><button class="btn btn-orange">Envoyer le message</button></form>
+</div></section>
+<footer><div class="container footer-grid">
+<div><h4>O.N.G MAMAN ASTRIDE NGOLU</h4><p>Soutien aux personnes en difficulté et aux filles-mères.</p></div>
+<div><h4>Liens rapides</h4><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#contact">Contact</a><a href="#admin" onclick="openAdminView()">Espace admin</a></div>
+<div><h4>Galerie</h4><div id="footerGallery"></div></div></div>
+<div class="bottom-bar"><a href="#contact" aria-label="facebook">Facebook</a><a href="#contact" aria-label="instagram">Instagram</a><a href="#contact" aria-label="whatsapp">WhatsApp</a><p>© 2026 O.N.G Maman Astride Ngolu</p></div></footer>
 </div>
-
-<!-- ================= ADMIN ================= -->
 <div id="adminApp">
-    <div class="login-screen" id="loginScreen">
-        <div class="login-box">
-            <h2>Espace Administrateur</h2>
-            <p>O.N.G MAMAN ASTRIDE NGOLU</p>
-            <input type="email" id="loginEmail" placeholder="Email administrateur">
-            <input type="password" id="loginPass" placeholder="Mot de passe">
-            <button onclick="loginAdmin()">Se connecter</button>
-            <p id="loginMsg" class="msg-err"></p>
-            <a href="#" class="back-link" onclick="closeAdminView()">← Retour au site</a>
-        </div>
-    </div>
-
-    <div class="admin-layout" id="adminLayout">
-        <aside class="sidebar">
-            <h3>ADMIN ONG</h3>
-            <ul>
-                <li><a class="active" onclick="showPanel('dashboard',this)"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
-                <li><a onclick="showPanel('messages',this)"><i class="fas fa-envelope"></i> Messages</a></li>
-                <li><a onclick="showPanel('donations',this)"><i class="fas fa-hand-holding-heart"></i> Dons</a></li>
-                <li><a onclick="showPanel('events',this)"><i class="fas fa-calendar-alt"></i> Événements</a></li>
-                <li><a onclick="showPanel('programs',this)"><i class="fas fa-hands-helping"></i> Programmes</a></li>
-                <li><a onclick="showPanel('team',this)"><i class="fas fa-users"></i> Équipe</a></li>
-                <li><a onclick="showPanel('medias',this)"><i class="fas fa-photo-video"></i> Photos & Vidéos</a></li>
-                <li><a onclick="showPanel('content',this)"><i class="fas fa-edit"></i> Contenu du site</a></li>
-                <li><a onclick="closeAdminView()"><i class="fas fa-globe"></i> Voir le site</a></li>
-            </ul>
-        </aside>
-
-        <main class="main">
-            <div class="topbar-admin">
-                <h1 id="panelTitle">Dashboard</h1>
-                <button class="logout-btn" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
-            </div>
-
-            <div class="panel active" id="panel-dashboard">
-                <div class="stats-row">
-                    <div class="stat-card"><h4>Messages</h4><div class="num" id="dashMessages">0</div></div>
-                    <div class="stat-card"><h4>Demandes de dons</h4><div class="num" id="dashDonations">0</div></div>
-                    <div class="stat-card"><h4>Événements</h4><div class="num" id="dashEvents">0</div></div>
-                    <div class="stat-card"><h4>Médias</h4><div class="num" id="dashMedias">0</div></div>
-                </div>
-                <h2>Derniers messages reçus</h2>
-                <table>
-                    <thead><tr><th>Nom</th><th>Email</th><th>Motif</th><th>Message</th><th>Date</th></tr></thead>
-                    <tbody id="dashLastMessages"></tbody>
-                </table>
-            </div>
-
-            <div class="panel" id="panel-messages">
-                <h2>Gestion des messages</h2>
-                <table>
-                    <thead><tr><th>Nom</th><th>Email</th><th>Motif</th><th>Message</th><th>Date</th><th>Actions</th></tr></thead>
-                    <tbody id="messagesTable"></tbody>
-                </table>
-            </div>
-
-            <div class="panel" id="panel-donations">
-                <h2>Demandes de dons & parrainages</h2>
-                <div class="form-inline">
-                    <input type="text" id="donNom" placeholder="Nom du donateur">
-                    <input type="email" id="donEmail" placeholder="Email">
-                    <input type="number" id="donMontant" placeholder="Montant (USD)">
-                    <select id="donType">
-                        <option value="don">Don</option>
-                        <option value="parrainage">Parrainage</option>
-                        <option value="partenariat">Partenariat</option>
-                    </select>
-                    <button onclick="addDonation()">Ajouter une demande</button>
-                </div>
-                <table>
-                    <thead><tr><th>Nom</th><th>Email</th><th>Montant</th><th>Type</th><th>Statut</th><th>Actions</th></tr></thead>
-                    <tbody id="donationsTable"></tbody>
-                </table>
-            </div>
-
-            <div class="panel" id="panel-events">
-                <h2>Gestion des événements</h2>
-                <div class="form-inline">
-                    <input type="text" id="evTitre" placeholder="Titre de l'événement">
-                    <input type="text" id="evLieu" placeholder="Lieu">
-                    <input type="date" id="evDate">
-                    <input type="text" id="evHeure" placeholder="Heure (ex: 09h00)">
-                    <textarea id="evDesc" placeholder="Description"></textarea>
-                    <button onclick="addEvent()">Ajouter l'événement</button>
-                </div>
-                <table>
-                    <thead><tr><th>Titre</th><th>Lieu</th><th>Date</th><th>Heure</th><th>Actions</th></tr></thead>
-                    <tbody id="eventsTable"></tbody>
-                </table>
-            </div>
-
-            <div class="panel" id="panel-programs">
-                <h2>Gestion des programmes</h2>
-                <div class="form-inline">
-                    <input type="text" id="progTitre" placeholder="Titre du programme">
-                    <textarea id="progDesc" placeholder="Description"></textarea>
-                    <input type="number" id="progProg" placeholder="Progression (%)" value="50">
-                    <input type="url" id="progImage" placeholder="URL image (optionnel)">
-                    <button onclick="addProgram()">Ajouter le programme</button>
-                </div>
-                <table>
-                    <thead><tr><th>Titre</th><th>Description</th><th>Progression</th><th>Actions</th></tr></thead>
-                    <tbody id="programsTable"></tbody>
-                </table>
-            </div>
-
-            <div class="panel" id="panel-team">
-                <h2>Gestion de l'équipe</h2>
-                <div class="form-inline">
-                    <input type="text" id="teamNom" placeholder="Nom complet">
-                    <input type="text" id="teamRole" placeholder="Rôle (ex: Président)">
-                    <textarea id="teamBio" placeholder="Biographie"></textarea>
-                    <input type="url" id="teamPhoto" placeholder="URL photo (optionnel)">
-                    <button onclick="addTeam()">Ajouter le membre</button>
-                </div>
-                <table>
-                    <thead><tr><th>Nom</th><th>Rôle</th><th>Bio</th><th>Actions</th></tr></thead>
-                    <tbody id="teamTable"></tbody>
-                </table>
-            </div>
-
-            <div class="panel" id="panel-medias">
-                <h2>Photos & Vidéos (tout format)</h2>
-                <div class="form-inline">
-                    <input type="text" id="mediaTitre" placeholder="Titre du média">
-                    <input type="file" id="mediaFile" accept="image/*,video/*,audio/*,.pdf,.doc,.docx">
-                    <button onclick="uploadMedia()">Uploader dans Supabase Storage</button>
-                    <p style="font-size:.82rem;color:var(--muted);">Formats acceptés : JPG, PNG, GIF, MP4, MOV, WEBM, MP3, PDF, DOCX...</p>
-                </div>
-                <div class="media-grid" id="mediasGrid"></div>
-            </div>
-
-            <div class="panel" id="panel-content">
-                <h2>Modifier le contenu de la page</h2>
-                <div class="form-inline">
-                    <label>Slogan</label><input type="text" id="cntSlogan">
-                    <label>Titre Hero</label><input type="text" id="cntHeroTitre">
-                    <label>Texte Hero</label><textarea id="cntHeroTexte"></textarea>
-                    <label>Texte À propos</label><textarea id="cntAboutTexte"></textarea>
-                    <label>Président National</label><input type="text" id="cntPresident">
-                    <label>Vice-Président</label><input type="text" id="cntVice">
-                    <label>Adresse</label><input type="text" id="cntAdresse">
-                    <label>Email</label><input type="email" id="cntEmail">
-                    <button onclick="saveContent()">Enregistrer les modifications</button>
-                </div>
-            </div>
-        </main>
-    </div>
+<div class="login-screen" id="loginScreen"><form class="login-box" id="loginForm"><h2>Espace administrateur</h2>
+<input type="email" id="loginEmail" placeholder="E-mail" required><input type="password" id="loginPass" placeholder="Mot de passe" required>
+<button class="btn btn-orange">Se connecter</button><p id="loginMsg" class="msg-err"></p><p><a href="#" onclick="closeAdminView()">Retour au site</a></p></form></div>
+<div class="admin-layout" id="adminLayout"><aside class="sidebar"><ul></ul></aside><main class="main"></main></div>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* ==== CONFIGURATION SUPABASE CORRIGÉE ==== */
-const SUPABASE_URL = 'https://ktdnevesgdmhophcozjv.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_oTVUFwPu77U_Ojyf2HTUqQ_F8SHywT5';
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseClient=supabase.createClient('https://ktdnevesgdmhophcozjv.supabase.co','sb_publishable_oTVUFwPu77U_Ojyf2HTUqQ_F8SHywT5');
+const el=id=>document.getElementById(id);
+let loadAllAdmin,loadPublicData,loadContentPublic,loadProgramsPublic,loadEventsPublic,loadTeamPublic,loadGalleryPublic,started=false;
+function view(admin){el('adminApp').style.display=admin?'block':'none';el('sitePublic').style.display=admin?'none':'block';scrollTo(0,0)}
+function session(ok){el('loginScreen').style.display=ok?'none':'flex';el('adminLayout').style.display=ok?'block':'none';if(ok)loadAllAdmin()}
+async function openAdminView(){view(true);session((await supabaseClient.auth.getSession()).data.session)}
+function closeAdminView(){view(false);loadPublicData()}
+async function logoutAdmin(){await supabaseClient.auth.signOut();session(false)}
+el('loginForm').onsubmit=async e=>{e.preventDefault();const{error}=await supabaseClient.auth.signInWithPassword({email:el('loginEmail').value,password:el('loginPass').value});el('loginMsg').textContent=error?'Erreur : '+error.message:'';if(!error)session(true)};
+el('contactForm').onsubmit=async e=>{e.preventDefault();const{error}=await supabaseClient.from('messages').insert({nom:el('cNom').value,email:el('cEmail').value,motif:el('cMotif').value,message:el('cMessage').value});if(error)return alert('Erreur : '+error.message);alert('Merci pour votre message !');e.target.reset()};
+el('menuToggle').onclick=()=>el('navMenu').classList.toggle('active');
+el('navMenu').onclick=e=>{const a=e.target.closest('a');if(!a||innerWidth>1060)return;const p=a.parentElement;
+if(p.matches('.nav-item')&&p.querySelector('.dropdown')){e.preventDefault();p.classList.toggle('open');return}
+el('navMenu').classList.remove('active');document.querySelectorAll('.nav-item.open').forEach(x=>x.classList.remove('open'))};
+new IntersectionObserver(es=>{if(started||!es[0].isIntersecting)return;started=true;document.querySelectorAll('.stat-number').forEach(c=>{let i=0;const t=setInterval(()=>{c.textContent=Math.round(c.dataset.target*++i/40);if(i>=40)clearInterval(t)},30)})}).observe(document.querySelector('.stats-band'));
+</script>
+<script>
+(()=>{
+const DB=supabaseClient,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LOGO='data:image/jpeg;base64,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';
+document.head.insertAdjacentHTML('beforeend',`<style>
+:root{--orange:#f59c1a;--orange-dark:#d98308;--navy:#3b4054;--green:#5c9e32;--blue:#1a86c8}
+.stats-band{background:var(--blue)}.progress-fill{background:var(--green)}.team-card{border-color:var(--green)}
+footer{background:#2a2e3d}.bottom-bar,.sidebar{background:#22252f}
+.hero{isolation:isolate;background:none;overflow:hidden}
+#car,#car>*,.hero::after{position:absolute;inset:0;width:100%;height:100%}
+#car{z-index:-2;background:var(--navy)}#car>*{object-fit:cover;opacity:0;transition:opacity 1s}#car>.on{opacity:1}
+.hero::after{content:'';z-index:-1;background:linear-gradient(90deg,rgba(34,37,47,.88),rgba(34,37,47,.3))}
+#dots{position:absolute;bottom:16px;left:0;right:0;text-align:center}#dots button{width:12px;height:12px;border-radius:50%;border:0;margin:4px;background:#fff8}#dots .on{background:var(--orange)}
+#logo{width:72px;height:72px;border-radius:50%;object-fit:cover;flex-shrink:0}.brand-logo{display:none}
+dialog{margin:auto;width:min(560px,94vw);max-height:90vh;border:0;border-radius:10px;padding:24px}
+dialog label,#cf label{display:block;font-weight:700;margin-top:12px;font-size:.85rem}
+dialog input,dialog textarea,#cf input,#cf textarea{width:100%;padding:10px;border:1px solid #ccd;border-radius:6px;font:inherit}
+.main{overflow-x:auto}.panel img.th{width:70px;height:50px;object-fit:cover}
+</style>`);
+$('.hero-bg-slot').outerHTML='<div id="car"></div>';$('#accueil').insertAdjacentHTML('beforeend','<div id="dots"></div>');
+$('.navbar').insertAdjacentHTML('beforeend',`<img id="logo" alt="Logo ONG Maman Astride Ngolu" src="${LOGO}">`);
+$('.search-btn').onclick=()=>{const q=(prompt('Rechercher sur le site :')||'').toLowerCase();if(!q)return;const e=$$('#sitePublic section :is(h1,h2,h3,h4,p)').find(x=>x.textContent.toLowerCase().includes(q));e?e.scrollIntoView({block:'center'}):alert('Aucun résultat')};
 
-/* ==== NAVIGATION ==== */
-function openAdminView(){
-    document.getElementById('sitePublic').style.display = 'none';
-    document.getElementById('adminApp').style.display = 'block';
-    window.scrollTo(0,0);
-    checkSession();
-}
-function closeAdminView(){
-    document.getElementById('adminApp').style.display = 'none';
-    document.getElementById('sitePublic').style.display = 'block';
-    window.scrollTo(0,0);
-    loadPublicData();
-}
+/* textes modifiables */
+const ids={heroTitre:'hero_titre',heroTexte:'hero_texte',aboutTexte:'about_texte',sloganTxt:'slogan',presidentTxt:'president',presidentTxt2:'president',viceTxt:'vice_president',viceTxt2:'vice_president',adresseTxt:'adresse',emailTxt:'email'};
+const T={};let n=0;
+$$('#sitePublic :is(h1,h2,h3,h4,p,span,strong,li,a.btn,button.btn,.stat-label,.about-badge)').forEach(e=>{
+ if(e.closest('#programsGrid,#eventsList,#teamGrid,#galleryGrid,.simple-grid,.faq-item,nav,.nav-menu'))return;
+ if([...e.children].some(c=>c.tagName!=='I'))return;
+ const node=[...e.childNodes].reverse().find(c=>c.nodeType===3&&c.textContent.trim());if(!node)return;
+ const k=ids[e.id]||'t'+(++n);(T[k]=T[k]||{v:node.textContent.trim(),nodes:[]}).nodes.push(node)});
+$$('.stat-number').forEach((e,i)=>T['stat'+i]={v:e.dataset.target,stat:e});
+['facebook','instagram','whatsapp'].forEach(k=>T[k]={v:'',link:$(`[aria-label="${k}" i]`)});
 
-/* ==== AUTH ==== */
-let currentUser = null;
-async function checkSession(){
-    const { data:{ session } } = await supabaseClient.auth.getSession();
-    if(session){
-        currentUser = session.user;
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('adminLayout').style.display = 'block';
-        loadAllAdmin();
-    } else {
-        document.getElementById('loginScreen').style.display = 'flex';
-        document.getElementById('adminLayout').style.display = 'none';
-    }
-}
-async function loginAdmin(){
-    const email = document.getElementById('loginEmail').value;
-    const password = document.getElementById('loginPass').value;
-    const { data, error } = await supabaseClient.auth.signInWithPassword({email, password});
-    if(error){
-        document.getElementById('loginMsg').textContent = 'Erreur : ' + error.message;
-    } else {
-        currentUser = data.user;
-        document.getElementById('loginMsg').textContent = '';
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('adminLayout').style.display = 'block';
-        loadAllAdmin();
-    }
-}
-async function logoutAdmin(){
-    await supabaseClient.auth.signOut();
-    document.getElementById('adminLayout').style.display = 'none';
-    document.getElementById('loginScreen').style.display = 'flex';
-}
-function showPanel(id, el){
-    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-    document.getElementById('panel-'+id).classList.add('active');
-    document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'));
-    if(el) el.classList.add('active');
-    const titles = {dashboard:'Dashboard',messages:'Messages',donations:'Dons',events:'Événements',programs:'Programmes',team:'Équipe',medias:'Photos & Vidéos',content:'Contenu du site'};
-    document.getElementById('panelTitle').textContent = titles[id] || 'Admin';
-}
+/* affichage public */
+const get=async(t,col='created_at',asc=false)=>(await DB.from(t).select('*').order(col,{ascending:asc})).data||[];
+const media=(u,t)=>/\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(u)||t==='video'?`<video src="${esc(u)}" controls playsinline></video>`:/\.(mp3|wav|ogg|m4a)(\?|$)/i.test(u)?`<audio src="${esc(u)}" controls></audio>`:/\.(pdf|docx?|xlsx?|pptx?|zip)(\?|$)/i.test(u)?`<a href="${esc(u)}" target="_blank">📄 Ouvrir le document</a>`:`<img src="${esc(u)}" alt="">`;
+loadContentPublic=async()=>{(await DB.from('site_content').select('*')).data?.forEach(r=>{
+ if(r.cle==='logo'&&r.valeur){$('#logo').src=r.valeur;return}
+ const x=T[r.cle];if(!x||r.valeur==null)return;
+ if(x.nodes)x.nodes.forEach(c=>c.textContent=' '+r.valeur+' ');
+ if(x.stat){x.stat.dataset.target=r.valeur;if(started)x.stat.textContent=r.valeur}
+ if(x.link&&/^https:\/\//.test(r.valeur)){x.link.href=r.valeur;x.link.target='_blank'}})};
+const card=(p,extra='')=>`<article class="cause-card">${p.image_url?media(p.image_url):''}<div class="cause-body"><h3>${esc(p.titre)}</h3><p style="white-space:pre-line">${esc(p.description||p.texte)}</p>${extra}</div></article>`;
+loadProgramsPublic=async()=>{const d=await get('programs');if(d.length)$('#programsGrid').innerHTML=d.map(p=>card(p,`<div class="progress-bar"><div class="progress-fill" style="width:${+p.progression||0}%"></div></div><a href="#contact" class="btn btn-orange">Soutenir ce programme</a>`)).join('')};
+loadEventsPublic=async()=>{const d=await get('events','date_event',true);if(d.length)$('#eventsList').innerHTML=d.map(e=>{const x=e.date_event?new Date(e.date_event+'T12:00'):null;return`<div class="event-row"><div class="event-date"><strong>${x?x.getDate():'--'}</strong>${x?x.toLocaleString('fr-FR',{month:'short',year:'numeric'}):''}</div><div><h3>${esc(e.titre)}</h3><p>${esc(e.description)}</p><div class="event-meta">${esc(e.heure)} ${esc(e.lieu)}</div></div><a href="#contact" class="btn btn-orange">Participer</a></div>`}).join('')};
+loadTeamPublic=async()=>{const d=await get('team','created_at',true);if(d.length)$('#teamGrid').innerHTML=d.map(t=>`<div class="team-card"><div class="team-avatar">${t.photo_url?`<img src="${esc(t.photo_url)}" alt="">`:'👤'}</div><h3>${esc(t.nom)}</h3><div class="team-role">${esc(t.role)}</div><p>${esc(t.bio)}</p></div>`).join('')};
+loadGalleryPublic=async()=>{const d=await get('medias');if(d.length){$('#galleryGrid').innerHTML=d.map(m=>`<figure>${media(m.url,m.type)}<figcaption>${esc(m.titre)}</figcaption></figure>`).join('');$('#footerGallery').innerHTML=d.filter(m=>m.type==='image').slice(0,3).map(m=>media(m.url)).join('')}};
+let timer,cur=0;
+async function slides(){const d=(await get('slides','ordre',true)).filter(s=>s.image_url);clearInterval(timer);
+ $('#car').innerHTML=d.map(s=>/\.(mp4|webm|mov)(\?|$)/i.test(s.image_url)?`<video src="${esc(s.image_url)}" muted autoplay loop playsinline></video>`:`<img src="${esc(s.image_url)}" alt="${esc(s.titre)}">`).join('');
+ $('#dots').innerHTML=d.length>1?d.map((_,i)=>`<button aria-label="Image ${i+1}"></button>`).join(''):'';
+ const go=i=>{cur=i%d.length;$$('#car>*').forEach((e,j)=>e.classList.toggle('on',j===cur));$$('#dots button').forEach((e,j)=>e.classList.toggle('on',j===cur))};
+ const play=()=>{clearInterval(timer);if(d.length>1)timer=setInterval(()=>go(cur+1),5000)};
+ if(d.length){go(0);play()}$$('#dots button').forEach((b,i)=>b.onclick=()=>{go(i);play()})}
+async function extras(){
+ let d=await get('testimonials');if(d.length)$('#temoignages .simple-grid').innerHTML=d.map(x=>`<div class="quote-card"><p>« ${esc(x.texte)} »</p><strong>${esc(x.auteur)}</strong></div>`).join('');
+ d=await get('posts');if(d.length)$('#blog .simple-grid').innerHTML=d.map(x=>card(x)).join('');
+ d=await get('faqs','created_at',true);if(d.length){$$('.faq-item').forEach(e=>e.remove());$('#faq .container').insertAdjacentHTML('beforeend',d.map(x=>`<div class="faq-item"><h4>${esc(x.question)}</h4><p>${esc(x.reponse)}</p></div>`).join(''))}}
+loadPublicData=async()=>{for(const f of [loadContentPublic,loadProgramsPublic,loadEventsPublic,loadTeamPublic,loadGalleryPublic,slides,extras])await f()};
 
-/* ==== PUBLIC ==== */
-async function loadPublicData(){
-    await loadContentPublic();
-    await loadProgramsPublic();
-    await loadEventsPublic();
-    await loadTeamPublic();
-    await loadGalleryPublic();
-}
-async function loadContentPublic(){
-    const { data } = await supabaseClient.from('site_content').select('*');
-    if(!data) return;
-    const map = {};
-    data.forEach(r=>map[r.cle]=r.valeur);
-    if(map.hero_titre) document.getElementById('heroTitre').textContent = map.hero_titre;
-    if(map.hero_texte) document.getElementById('heroTexte').textContent = map.hero_texte;
-    if(map.about_texte) document.getElementById('aboutTexte').textContent = map.about_texte;
-    if(map.slogan) document.getElementById('sloganTxt').textContent = map.slogan;
-    if(map.president){
-        document.getElementById('presidentTxt').textContent = map.president;
-        document.getElementById('presidentTxt2').textContent = map.president;
-    }
-    if(map.vice_president){
-        document.getElementById('viceTxt').textContent = map.vice_president;
-        document.getElementById('viceTxt2').textContent = map.vice_president;
-    }
-    if(map.adresse) document.getElementById('adresseTxt').textContent = map.adresse;
-    if(map.email) document.getElementById('emailTxt').textContent = map.email;
-}
-async function loadProgramsPublic(){
-    const { data } = await supabaseClient.from('programs').select('*').order('created_at',{ascending:false});
-    const grid = document.getElementById('programsGrid');
-    grid.innerHTML = '';
-    if(!data || data.length === 0){
-        grid.innerHTML = `<article class="cause-card"><div class="img-slot"><i class="fas fa-image"></i><span>[ PHOTO PROGRAMME ]</span></div><div class="cause-body"><h3>Programmes de solidarité</h3><p>Les programmes seront affichés ici dès qu'ils seront ajoutés depuis l'admin.</p></div></article>`;
-        return;
-    }
-    data.forEach(p=>{
-        grid.innerHTML += `
-        <article class="cause-card">
-            ${p.image_url ? `<img src="${p.image_url}" alt="${p.titre}">` : `<div class="img-slot"><i class="fas fa-image"></i><span>[ PHOTO PROGRAMME ]</span></div>`}
-            <div class="cause-body">
-                <h3>${p.titre}</h3>
-                <p>${p.description || ''}</p>
-                <div class="progress-bar"><div class="progress-fill" style="width:${p.progression || 50}%;"></div></div>
-                <a href="#contact" class="btn btn-orange">Soutenir ce programme</a>
-            </div>
-        </article>`;
-    });
-}
-async function loadEventsPublic(){
-    const { data } = await supabaseClient.from('events').select('*').order('date_event',{ascending:true});
-    const list = document.getElementById('eventsList');
-    list.innerHTML = '';
-    if(!data || data.length === 0){
-        list.innerHTML = `<div class="event-row"><div class="event-date"><strong>--</strong>---</div><div><h3>Événements à venir</h3><div class="event-meta">Ajoutez des événements depuis l'espace admin.</div></div></div>`;
-        return;
-    }
-    data.forEach(ev=>{
-        const d = ev.date_event ? new Date(ev.date_event) : null;
-        const jour = d ? String(d.getDate()).padStart(2,'0') : '--';
-        const mois = d ? d.toLocaleString('fr-FR',{month:'short'}).toUpperCase() : '---';
-        list.innerHTML += `
-        <div class="event-row">
-            <div class="event-date"><strong>${jour}</strong>${mois}</div>
-            <div>
-                <h3>${ev.titre}</h3>
-                <div class="event-meta"><i class="far fa-clock"></i> ${ev.heure || ''} • <i class="fas fa-map-marker-alt"></i> ${ev.lieu || ''}</div>
-            </div>
-            <a href="#contact" class="btn btn-orange">Participer</a>
-        </div>`;
-    });
-}
-async function loadTeamPublic(){
-    const { data } = await supabaseClient.from('team').select('*').order('created_at',{ascending:true});
-    const grid = document.getElementById('teamGrid');
-    grid.innerHTML = '';
-    if(!data || data.length === 0){
-        grid.innerHTML = `
-        <div class="team-card"><div class="team-avatar"><i class="fas fa-user-tie"></i></div><h3>Ibrahim Malango Fukushima</h3><div class="team-role">Président National</div></div>
-        <div class="team-card"><div class="team-avatar"><i class="fas fa-user-shield"></i></div><h3>Yannick NGOIE RK</h3><div class="team-role">Vice-Président</div></div>`;
-        return;
-    }
-    data.forEach(t=>{
-        grid.innerHTML += `
-        <div class="team-card">
-            <div class="team-avatar">${t.photo_url ? `<img src="${t.photo_url}" alt="${t.nom}">` : `<i class="fas fa-user-tie"></i>`}</div>
-            <h3>${t.nom}</h3>
-            <div class="team-role">${t.role}</div>
-            <p style="margin-top:10px;color:var(--muted);font-size:.92rem;">${t.bio || ''}</p>
-        </div>`;
-    });
-}
-async function loadGalleryPublic(){
-    const { data } = await supabaseClient.from('medias').select('*').order('created_at',{ascending:false}).limit(12);
-    const grid = document.getElementById('galleryGrid');
-    grid.innerHTML = '';
-    if(!data || data.length === 0){
-        grid.innerHTML = `<div class="img-slot"><i class="fas fa-image"></i><span>[ PHOTO 1 ]</span></div>
-                          <div class="img-slot"><i class="fas fa-image"></i><span>[ PHOTO 2 ]</span></div>
-                          <div class="img-slot"><i class="fas fa-image"></i><span>[ PHOTO 3 ]</span></div>`;
-        return;
-    }
-    data.forEach(m=>{
-        if(m.type === 'video') grid.innerHTML += `<video src="${m.url}" controls></video>`;
-        else grid.innerHTML += `<img src="${m.url}" alt="${m.titre || 'Média'}">`;
-    });
-}
-
-/* ==== CONTACT ==== */
-document.getElementById('contactForm').addEventListener('submit', async (e)=>{
-    e.preventDefault();
-    const payload = {
-        nom: document.getElementById('cNom').value,
-        email: document.getElementById('cEmail').value,
-        motif: document.getElementById('cMotif').value,
-        message: document.getElementById('cMessage').value
-    };
-    const { error } = await supabaseClient.from('messages').insert([payload]);
-    if(error) alert('Erreur : ' + error.message);
-    else {
-        alert('Merci pour votre message ! L\'équipe vous répondra rapidement.');
-        e.target.reset();
-    }
-});
-
-/* ==== ADMIN ==== */
-async function loadAllAdmin(){
-    await loadDashboard();
-    await loadMessages();
-    await loadDonations();
-    await loadEventsAdmin();
-    await loadProgramsAdmin();
-    await loadTeamAdmin();
-    await loadMedias();
-    await loadContentForm();
-}
-async function loadDashboard(){
-    const [m,d,e,med] = await Promise.all([
-        supabaseClient.from('messages').select('*',{count:'exact',head:true}),
-        supabaseClient.from('donations').select('*',{count:'exact',head:true}),
-        supabaseClient.from('events').select('*',{count:'exact',head:true}),
-        supabaseClient.from('medias').select('*',{count:'exact',head:true})
-    ]);
-    document.getElementById('dashMessages').textContent = m.count || 0;
-    document.getElementById('dashDonations').textContent = d.count || 0;
-    document.getElementById('dashEvents').textContent = e.count || 0;
-    document.getElementById('dashMedias').textContent = med.count || 0;
-    const { data: last } = await supabaseClient.from('messages').select('*').order('created_at',{ascending:false}).limit(5);
-    document.getElementById('dashLastMessages').innerHTML = (last||[]).map(x=>`<tr><td>${x.nom}</td><td>${x.email}</td><td>${x.motif||''}</td><td>${(x.message||'').slice(0,50)}...</td><td>${new Date(x.created_at).toLocaleDateString('fr-FR')}</td></tr>`).join('');
-}
-async function loadMessages(){
-    const { data, error } = await supabaseClient.from('messages').select('*').order('created_at',{ascending:false});
-    if(error) return console.error(error);
-    document.getElementById('messagesTable').innerHTML = (data||[]).map(x=>`<tr>
-        <td>${x.nom}</td><td>${x.email}</td><td>${x.motif||''}</td>
-        <td>${(x.message||'').slice(0,60)}</td>
-        <td>${new Date(x.created_at).toLocaleDateString('fr-FR')}</td>
-        <td>
-            <button class="btn-sm btn-edit" onclick="editMessage('${x.id}')">Modifier</button>
-            <button class="btn-sm btn-del" onclick="deleteRow('messages','${x.id}')">Supprimer</button>
-        </td>
-    </tr>`).join('');
-}
-async function editMessage(id){
-    const { data } = await supabaseClient.from('messages').select('*').eq('id',id).single();
-    if(!data) return;
-    const newMsg = prompt('Modifier le message :', data.message);
-    if(newMsg !== null){
-        await supabaseClient.from('messages').update({message:newMsg}).eq('id',id);
-        loadMessages(); loadDashboard();
-    }
-}
-async function loadDonations(){
-    const { data } = await supabaseClient.from('donations').select('*').order('created_at',{ascending:false});
-    document.getElementById('donationsTable').innerHTML = (data||[]).map(x=>`<tr>
-        <td>${x.nom}</td><td>${x.email||''}</td><td>${x.montant||''}</td><td>${x.type}</td><td>${x.statut}</td>
-        <td>
-            <button class="btn-sm btn-green" onclick="confirmDon('${x.id}')">Confirmer</button>
-            <button class="btn-sm btn-del" onclick="deleteRow('donations','${x.id}')">Supprimer</button>
-        </td>
-    </tr>`).join('');
-}
-async function addDonation(){
-    const payload = {
-        nom: document.getElementById('donNom').value,
-        email: document.getElementById('donEmail').value,
-        montant: +document.getElementById('donMontant').value || null,
-        type: document.getElementById('donType').value
-    };
-    if(!payload.nom) return alert('Nom requis');
-    await supabaseClient.from('donations').insert([payload]);
-    loadDonations(); loadDashboard();
-}
-async function confirmDon(id){
-    await supabaseClient.from('donations').update({statut:'confirme'}).eq('id',id);
-    loadDonations();
-}
-async function loadEventsAdmin(){
-    const { data } = await supabaseClient.from('events').select('*').order('date_event',{ascending:true});
-    document.getElementById('eventsTable').innerHTML = (data||[]).map(x=>`<tr>
-        <td>${x.titre}</td><td>${x.lieu||''}</td><td>${x.date_event||''}</td><td>${x.heure||''}</td>
-        <td><button class="btn-sm btn-del" onclick="deleteRow('events','${x.id}')">Supprimer</button></td>
-    </tr>`).join('');
-}
-async function addEvent(){
-    const payload = {
-        titre: document.getElementById('evTitre').value,
-        lieu: document.getElementById('evLieu').value,
-        date_event: document.getElementById('evDate').value || null,
-        heure: document.getElementById('evHeure').value,
-        description: document.getElementById('evDesc').value
-    };
-    if(!payload.titre) return alert('Titre requis');
-    await supabaseClient.from('events').insert([payload]);
-    loadEventsAdmin(); loadDashboard();
-}
-async function loadProgramsAdmin(){
-    const { data } = await supabaseClient.from('programs').select('*').order('created_at',{ascending:false});
-    document.getElementById('programsTable').innerHTML = (data||[]).map(x=>`<tr>
-        <td>${x.titre}</td><td>${(x.description||'').slice(0,50)}</td><td>${x.progression}%</td>
-        <td><button class="btn-sm btn-del" onclick="deleteRow('programs','${x.id}')">Supprimer</button></td>
-    </tr>`).join('');
-}
-async function addProgram(){
-    const payload = {
-        titre: document.getElementById('progTitre').value,
-        description: document.getElementById('progDesc').value,
-        progression: +document.getElementById('progProg').value || 50,
-        image_url: document.getElementById('progImage').value || null
-    };
-    if(!payload.titre) return alert('Titre requis');
-    await supabaseClient.from('programs').insert([payload]);
-    loadProgramsAdmin();
-}
-async function loadTeamAdmin(){
-    const { data } = await supabaseClient.from('team').select('*').order('created_at',{ascending:true});
-    document.getElementById('teamTable').innerHTML = (data||[]).map(x=>`<tr>
-        <td>${x.nom}</td><td>${x.role}</td><td>${(x.bio||'').slice(0,50)}</td>
-        <td><button class="btn-sm btn-del" onclick="deleteRow('team','${x.id}')">Supprimer</button></td>
-    </tr>`).join('');
-}
-async function addTeam(){
-    const payload = {
-        nom: document.getElementById('teamNom').value,
-        role: document.getElementById('teamRole').value,
-        bio: document.getElementById('teamBio').value,
-        photo_url: document.getElementById('teamPhoto').value || null
-    };
-    if(!payload.nom || !payload.role) return alert('Nom et rôle requis');
-    await supabaseClient.from('team').insert([payload]);
-    loadTeamAdmin();
-}
-async function uploadMedia(){
-    const fileInput = document.getElementById('mediaFile');
-    const file = fileInput.files[0];
-    if(!file) return alert('Sélectionnez un fichier');
-    const titre = document.getElementById('mediaTitre').value || file.name;
-    const ext = file.name.split('.').pop();
-    const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-    const { error: upErr } = await supabaseClient.storage.from('medias').upload(path, file, {upsert:true});
-    if(upErr) return alert('Erreur upload : ' + upErr.message);
-    const { data: urlData } = supabaseClient.storage.from('medias').getPublicUrl(path);
-    const isVideo = file.type.startsWith('video/');
-    await supabaseClient.from('medias').insert([{
-        titre,
-        type: isVideo ? 'video' : 'image',
-        url: urlData.publicUrl,
-        storage_path: path
-    }]);
-    fileInput.value = '';
-    document.getElementById('mediaTitre').value = '';
-    loadMedias(); loadDashboard();
-    alert('Média uploadé avec succès !');
-}
-async function loadMedias(){
-    const { data } = await supabaseClient.from('medias').select('*').order('created_at',{ascending:false});
-    document.getElementById('mediasGrid').innerHTML = (data||[]).map(m=>`
-        <div class="media-item">
-            ${m.type === 'video' ? `<video src="${m.url}" controls></video>` : `<img src="${m.url}" alt="${m.titre||''}">`}
-            <div class="info">${m.titre||'Sans titre'}</div>
-            <button class="btn-sm btn-del" onclick="deleteMedia('${m.id}','${m.storage_path||''}')">Supprimer</button>
-        </div>`).join('');
-}
-async function deleteMedia(id, path){
-    if(!confirm('Supprimer ce média ?')) return;
-    if(path) await supabaseClient.storage.from('medias').remove([path]);
-    await supabaseClient.from('medias').delete().eq('id',id);
-    loadMedias(); loadDashboard();
-}
-async function loadContentForm(){
-    const { data } = await supabaseClient.from('site_content').select('*');
-    const map = {};
-    (data||[]).forEach(r=>map[r.cle]=r.valeur);
-    document.getElementById('cntSlogan').value = map.slogan||'';
-    document.getElementById('cntHeroTitre').value = map.hero_titre||'';
-    document.getElementById('cntHeroTexte').value = map.hero_texte||'';
-    document.getElementById('cntAboutTexte').value = map.about_texte||'';
-    document.getElementById('cntPresident').value = map.president||'';
-    document.getElementById('cntVice').value = map.vice_president||'';
-    document.getElementById('cntAdresse').value = map.adresse||'';
-    document.getElementById('cntEmail').value = map.email||'';
-}
-async function saveContent(){
-    const entries = [
-        ['slogan', document.getElementById('cntSlogan').value],
-        ['hero_titre', document.getElementById('cntHeroTitre').value],
-        ['hero_texte', document.getElementById('cntHeroTexte').value],
-        ['about_texte', document.getElementById('cntAboutTexte').value],
-        ['president', document.getElementById('cntPresident').value],
-        ['vice_president', document.getElementById('cntVice').value],
-        ['adresse', document.getElementById('cntAdresse').value],
-        ['email', document.getElementById('cntEmail').value]
-    ];
-    for(const [cle, valeur] of entries){
-        await supabaseClient.from('site_content').upsert({cle, valeur, updated_at:new Date().toISOString()},{onConflict:'cle'});
-    }
-    alert('Contenu du site mis à jour !');
-    loadContentPublic();
-}
-async function deleteRow(table, id){
-    if(!confirm('Supprimer cet élément ?')) return;
-    await supabaseClient.from(table).delete().eq('id',id);
-    if(table==='messages') loadMessages();
-    if(table==='donations') loadDonations();
-    if(table==='events') loadEventsAdmin();
-    if(table==='programs') loadProgramsAdmin();
-    if(table==='team') loadTeamAdmin();
-    loadDashboard();
-}
-
-/* ==== MENU MOBILE & COMPTEURS ==== */
-document.getElementById('menuToggle').addEventListener('click', ()=>{
-    document.getElementById('navMenu').classList.toggle('active');
-});
-document.querySelectorAll('.nav-item > a').forEach(link=>{
-    link.addEventListener('click', (e)=>{
-        if(window.innerWidth <= 1060){
-            const parent = link.parentElement;
-            if(parent.querySelector('.dropdown')){
-                e.preventDefault();
-                parent.classList.toggle('open');
-            }
-        }
-    });
-});
-const counters = document.querySelectorAll('.stat-number');
-let started = false;
-function animateCounters(){
-    counters.forEach(c=>{
-        const target = +c.dataset.target;
-        const step = Math.max(1, Math.ceil(target/60));
-        const update = ()=>{
-            const current = +c.innerText;
-            if(current < target){
-                c.innerText = Math.min(target, current + step);
-                requestAnimationFrame(update);
-            }
-        };
-        update();
-    });
-}
-new IntersectionObserver((entries)=>{
-    entries.forEach(en=>{ if(en.isIntersecting && !started){ started = true; animateCounters(); }});
-},{threshold:.25}).observe(document.querySelector('.stats-band'));
-
-/* ==== INITIALISATION ==== */
+/* administration : ajouter, modifier, supprimer */
+const S={slides:['Carrousel accueil','titre','image_url:file','ordre:number'],programs:['Programmes','titre','description:area','progression:number','image_url:file'],events:['Événements','titre','lieu','date_event:date','heure','description:area'],team:['Équipe','nom','role','bio:area','photo_url:file'],medias:['Photos, vidéos, fichiers','titre','url:file'],posts:['Actualités','titre','texte:area','image_url:file'],testimonials:['Témoignages','auteur','texte:area'],faqs:['FAQ','question','reponse:area'],messages:['Messages','nom','email','motif','message:area'],donations:['Dons','nom','email','montant:number','type','statut']};
+$('.sidebar ul').innerHTML=Object.entries(S).map(([k,v])=>`<li><a data-p="${k}">${v[0]}</a></li>`).join('')+'<li><a data-p="content">Textes, logo, liens</a></li><li><a data-p="site">Voir le site</a></li>';
+$('.main').innerHTML='<div class="topbar-admin"><h1 id="panelTitle"></h1><button class="logout-btn" onclick="logoutAdmin()">Déconnexion</button></div><div class="panel active" id="box"></div>';
+document.body.insertAdjacentHTML('beforeend','<dialog id="dlg"></dialog>');
+async function upload(f){const path=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+f.name.split('.').pop().toLowerCase();const{error}=await DB.storage.from('medias').upload(path,f,{contentType:f.type||undefined});if(error)throw error;return DB.storage.from('medias').getPublicUrl(path).data.publicUrl}
+const check=r=>{if(r.error)throw r.error;if(!r.data?.length)throw Error('Action refusée : vérifiez vos droits administrateur.')};
+let tab='slides';
+async function show(t){tab=t;$('#panelTitle').textContent=t==='content'?'Textes, logo, liens':S[t][0];$$('.sidebar a').forEach(a=>a.classList.toggle('active',a.dataset.p===t));
+ if(t==='content')return content();
+ const{data,error}=await DB.from(t).select('*');if(error){$('#box').textContent='Erreur : '+error.message;return}
+ const f=S[t].slice(1).map(x=>x.split(':'));
+ $('#box').innerHTML=`<button class="btn btn-orange" id="add">Ajouter</button><table><tr>${f.map(x=>`<th>${x[0]}</th>`).join('')}<th>Actions</th></tr>${data.map((r,i)=>`<tr>${f.map(([c,y])=>`<td>${y==='file'&&r[c]?`<a href="${esc(r[c])}" target="_blank">${/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(r[c])?`<img class="th" src="${esc(r[c])}">`:'Fichier'}</a>`:esc(String(r[c]??'').slice(0,60))}</td>`).join('')}<td><button class="btn-sm btn-edit" data-e="${i}">Modifier</button><button class="btn-sm btn-del" data-d="${i}">Supprimer</button></td></tr>`).join('')}</table>`;
+ $('#add').onclick=()=>edit({});$$('[data-e]').forEach(b=>b.onclick=()=>edit(data[b.dataset.e]));
+ $$('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('Supprimer cet élément ?'))return;const r=data[b.dataset.d];try{check(await DB.from(t).delete().eq('id',r.id).select());
+  const old=f.filter(x=>x[1]==='file').map(x=>r[x[0]]?.split('/public/medias/')[1]).filter(Boolean);if(old.length)await DB.storage.from('medias').remove(old)}catch(e){alert(e.message)}show(t)})}
+function edit(r){const f=S[tab].slice(1).map(x=>x.split(':')),d=$('#dlg');
+ d.innerHTML=f.map(([c,y])=>`<label>${c}</label>`+(y==='area'?`<textarea rows="4" name="${c}">${esc(r[c])}</textarea>`:y==='file'?`<input type="file" data-f="${c}"><input name="${c}" placeholder="ou coller une adresse (URL)" value="${esc(r[c])}">`:`<input type="${y||'text'}" name="${c}" value="${esc(r[c])}">`)).join('')+'<p><button class="btn btn-orange" id="ok">Enregistrer</button> <button class="btn-sm" id="no">Annuler</button></p>';
+ d.showModal();$('#no').onclick=()=>d.close();
+ $('#ok').onclick=async e=>{e.target.disabled=true;try{const o={};for(const[c,y]of f){let v=d.querySelector(`[name="${c}"]`).value;const file=d.querySelector(`[data-f="${c}"]`)?.files[0];if(file)v=await upload(file);if(v!=='')o[c]=y==='number'?+v:v;else if(r.id)o[c]=null}
+  if(tab==='medias'){if(!o.url)throw Error('Choisissez un fichier');const m=media(o.url);o.type=m.startsWith('<video')?'video':m.startsWith('<audio')?'audio':m.startsWith('<a')?'file':'image'}
+  check(await(r.id?DB.from(tab).update(o).eq('id',r.id):DB.from(tab).insert(o)).select());d.close();show(tab)}catch(x){alert(x.message);e.target.disabled=false}}}
+async function content(){const{data}=await DB.from('site_content').select('*');const m=Object.fromEntries((data||[]).map(r=>[r.cle,r.valeur]));
+ $('#box').innerHTML=`<form id="cf"><label>Nouveau logo</label><input type="file" id="lg" accept="image/*">${Object.entries(T).map(([k,x])=>`<label>${esc(x.link?'Lien '+k+' (https://…)':x.stat?'Chiffre : '+x.stat.nextElementSibling.textContent:x.v.slice(0,50))}</label><textarea rows="${x.v.length>60?3:1}" name="${k}">${esc(m[k]??x.v)}</textarea>`).join('')}<p><button class="btn btn-orange">Enregistrer</button></p></form>`;
+ $('#cf').onsubmit=async e=>{e.preventDefault();try{const rows=Object.keys(T).map(k=>({cle:k,valeur:e.target.elements[k].value}));const f=$('#lg').files[0];if(f)rows.push({cle:'logo',valeur:await upload(f)});check(await DB.from('site_content').upsert(rows,{onConflict:'cle'}).select());alert('Enregistré');loadContentPublic()}catch(x){alert(x.message)}}}
+$$('.sidebar a').forEach(a=>a.onclick=()=>a.dataset.p==='site'?closeAdminView():show(a.dataset.p));
+loadAllAdmin=()=>show(tab);
 loadPublicData();
-if(location.hash === '#admin') openAdminView();
+})();
+
+if(location.hash==='#admin')openAdminView();
 </script>
 </body>
 </html>
