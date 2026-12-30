@@ -288,5 +288,33 @@ for(const[id,table,ok]of[['f-donner','donations','Merci ! Votre demande de don e
 addEventListener('hashchange',route);route();
 if(location.hash==='#admin')openAdminView();
 </script>
+<style>
+#galleryGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+#galleryGrid figure{position:relative;margin:0;min-width:0}
+#galleryGrid figure>img,#galleryGrid figure>video{width:100%;height:110px;object-fit:cover;border-radius:8px;display:block;cursor:zoom-in}
+#galleryGrid video{pointer-events:none}#galleryGrid video::-webkit-media-controls{display:none!important}
+#galleryGrid figure:has(>video){cursor:pointer}
+#galleryGrid figure:has(>video)::after{content:'▶';position:absolute;top:35px;left:50%;transform:translateX(-50%);width:40px;height:40px;line-height:40px;text-align:center;border-radius:50%;background:#000a;color:#fff;pointer-events:none}
+#galleryGrid figcaption{font-size:.8rem;line-height:1.35;margin-top:5px}
+#lb{width:100vw;height:100vh;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;padding:56px 12px 16px;border:0;border-radius:0;background:#000e;color:#fff;text-align:center}
+#lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#lb img,#lb video{max-width:100%;max-height:calc(100dvh - 140px);min-height:0}
+#lb button{position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:#fff3;color:#fff;font-size:1.6rem}
+#lbX{top:8px;right:12px}#lbP{left:8px;top:50%}#lbN{right:8px;top:50%}
+</style>
+<dialog id="lb" aria-label="Média en grand"><button id="lbX" aria-label="Fermer">×</button><button id="lbP" aria-label="Précédent">‹</button><div id="lbM"></div><p id="lbT"></p><button id="lbN" aria-label="Suivant">›</button></dialog>
+<script>
+(()=>{const g=document.getElementById('galleryGrid'),d=document.getElementById('lb'),box=document.getElementById('lbM');let list=[],i=0;
+function show(n){i=(n+list.length)%list.length;const src=list[i].querySelector(':scope>img,:scope>video');
+ const m=document.createElement(src.tagName);m.src=src.src;if(src.tagName==='VIDEO'){m.controls=true;m.autoplay=true;m.playsInline=true}
+ box.replaceChildren(m);document.getElementById('lbT').textContent=list[i].querySelector('figcaption')?.textContent||''}
+function open(f){list=[...g.querySelectorAll('figure')].filter(x=>x.querySelector(':scope>img,:scope>video'));const n=list.indexOf(f);if(n<0)return;d.showModal();show(n)}
+g.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)open(f)});
+g.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='FIGURE')open(e.target)});
+const tab=()=>g.querySelectorAll('figure').forEach(f=>f.tabIndex=0);new MutationObserver(tab).observe(g,{childList:true});tab();
+document.getElementById('lbX').onclick=()=>d.close();document.getElementById('lbP').onclick=()=>show(i-1);document.getElementById('lbN').onclick=()=>show(i+1);
+d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>box.replaceChildren();
+d.onkeydown=e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)}})();
+</script>
 </body>
 </html>
