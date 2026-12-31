@@ -250,8 +250,7 @@ document.body.insertAdjacentHTML('beforeend','<dialog id="dlg"></dialog>');
 async function upload(f){const path=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+f.name.split('.').pop().toLowerCase();const{error}=await DB.storage.from('medias').upload(path,f,{contentType:f.type||undefined});if(error)throw error;return DB.storage.from('medias').getPublicUrl(path).data.publicUrl}
 const check=r=>{if(r.error)throw r.error;if(!r.data?.length)throw Error('Action refusée : vérifiez vos droits administrateur.')};
 let tab='dash';
-async function dash(){const k=['members','donations','messages','events','medias'];const r=await Promise.all(k.map(t=>DB.from(t).select('*',{count:'exact',head:true})));
- $('#box').innerHTML='<div class="simple-grid">'+k.map((t,i)=>`<div class="quote-card"><h3>${S[t][0]}</h3><div class="stat-number" style="font-size:2rem;font-weight:800">${r[i].error?'–':r[i].count}</div></div>`).join('')+'</div>'}
+async function dash(){return window.proDash(document.getElementById('box'))}
 async function show(t){tab=t;$('#panelTitle').textContent=t==='content'?'Textes, logo, liens':t==='dash'?'Tableau de bord':S[t][0];$$('.sidebar a').forEach(a=>a.classList.toggle('active',a.dataset.p===t));
  if(t==='content')return content();if(t==='dash')return dash();
  const{data,error}=await DB.from(t).select('*').order('created_at',{ascending:false});if(error){$('#box').textContent='Erreur : '+error.message;return}
@@ -286,7 +285,6 @@ for(const[id,table,ok]of[['f-donner','donations','Merci ! Votre demande de don e
   if(ph){o.photo=crypto.randomUUID()+'.'+ph.type.split('/')[1];({error}=await supabaseClient.storage.from('passeports').upload(o.photo,ph,{contentType:ph.type}))}
   if(!error)({error}=await supabaseClient.from(table).insert(o));r.textContent=error?'Envoi impossible : '+error.message:ok;if(!error)f.reset();b.disabled=false};
 addEventListener('hashchange',route);route();
-if(location.hash==='#admin')openAdminView();
 </script>
 <style>
 #galleryGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
@@ -316,5 +314,153 @@ document.getElementById('lbX').onclick=()=>d.close();document.getElementById('lb
 d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>box.replaceChildren();
 d.onkeydown=e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)}})();
 </script>
+<style>
+body.tab #sitePublic>section:not(.on){display:none}body.tab #sitePublic>section.on{min-height:70vh}
+#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;max-width:1180px;margin:30px auto;padding:0 20px}
+#tiles a{text-align:center;padding:20px 8px;border-radius:14px;background:#fff;box-shadow:0 8px 22px #3b405422;font-weight:700;border-bottom:5px solid #f59c1a;font-size:2rem}#tiles a span{display:block;font-size:.9rem}
+#tiles a:nth-child(3n+2){border-color:#1a86c8}#tiles a:nth-child(3n){border-color:#5c9e32}
+.nav-menu a.here{color:var(--orange)}
+.kpis,.dbg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:18px}.dbg{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.kpis button{text-align:left;border:0;border-radius:14px;padding:18px;color:#fff;background:var(--c)}.kpis b{display:block;font-size:2rem}
+.db{border:1px solid #e5e8eb;border-radius:14px;padding:18px}.db i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 10px}
+.donut{width:150px;height:150px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center}.donut b{background:#fff;width:90px;height:90px;border-radius:50%;text-align:center;line-height:90px;font-size:1.6rem}
+.bars{display:flex;gap:8px;height:180px;margin:10px 0}.bars>div{flex:1;display:flex;flex-direction:column;text-align:center;font-size:.75rem}.bars span{flex:1;display:flex;align-items:flex-end;gap:2px}.bars em{flex:1;border-radius:4px 4px 0 0;color:#fff;font-style:normal}
+</style>
+<script>
+(()=>{const root=document.getElementById('sitePublic'),secs=[...root.querySelectorAll(':scope>section:not(.formpage)')];
+const tiles=document.createElement('div');tiles.id='tiles';tiles.innerHTML=[['apropos','ℹ️','À propos'],['services','🤝','Programmes'],['evenements','📅','Événements'],['equipe','👥','Équipe'],['galerie','🖼️','Galerie'],['blog','📰','Actualités'],['temoignages','💬','Témoignages'],['donner','🧡','Faire un don'],['membre','🪪','Devenir membre'],['contact','✉️','Contact']].map(t=>`<a href="#${t[0]}">${t[1]}<span>${t[2]}</span></a>`).join('');
+const stats=root.querySelector('.stats-band');stats.before(tiles);
+function tab(){const h=location.hash.slice(1)||'accueil';if(['admin','donner','membre'].includes(h)){document.body.classList.remove('tab');tiles.style.display='none';stats.style.display=h==='admin'?'':'none';return}
+ const id=secs.some(s=>s.id===h)?h:'accueil';document.body.classList.add('tab');if(root.style.display==='none')view(false);
+ secs.forEach(s=>s.classList.toggle('on',s.id===id||id==='accueil'&&s===stats));tiles.style.display=id==='accueil'?'':'none';stats.style.display=id==='accueil'?'':'none';
+ document.querySelectorAll('.nav-menu a').forEach(a=>a.classList.toggle('here',a.hash==='#'+id));scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',tab);tab();
+const shut=closeAdminView;closeAdminView=()=>{shut();location.hash='accueil'};
+document.querySelector('.search-btn').onclick=()=>{const q=(prompt('Rechercher sur le site :')||'').toLowerCase();if(!q)return;const e=secs.flatMap(s=>[...s.querySelectorAll('h1,h2,h3,h4,p,figcaption')]).find(x=>x.textContent.toLowerCase().includes(q));if(!e)return alert('Aucun résultat');location.hash=e.closest('section').id;setTimeout(()=>e.scrollIntoView({block:'center'}),100)}})();
+</script>
+<style>
+#programsGrid>*,#eventsList>.event-row,#teamGrid>*,#blog .cause-card,#temoignages .quote-card{cursor:pointer;transition:transform .2s}
+#programsGrid>:hover,#eventsList>.event-row:hover,#teamGrid>:hover,#blog .cause-card:hover,#temoignages .quote-card:hover{transform:translateY(-4px)}
+#fiche{width:min(720px,94vw);padding:20px}#fiche>div>*{cursor:auto;transform:none!important}
+#fiche img:not(.team-avatar img){width:100%;height:auto;max-height:60vh;object-fit:contain}
+</style>
+<dialog id="fiche" aria-label="Détail"><button class="btn-sm" id="ficheX">× Fermer</button><div></div></dialog>
+<script>
+(()=>{const d=document.getElementById('fiche'),box=d.querySelector('div');
+const Q='#programsGrid>*,#eventsList>.event-row,#teamGrid>*,#blog .cause-card,#temoignages .quote-card';
+document.getElementById('sitePublic').addEventListener('click',e=>{const c=e.target.closest(Q);if(!c||e.target.closest('a,button,video,audio'))return;box.replaceChildren(c.cloneNode(true));d.showModal()});
+document.getElementById('ficheX').onclick=()=>d.close();d.onclick=e=>{if(e.target===d||e.target.closest('a'))d.close()};d.onclose=()=>box.replaceChildren()})();
+</script>
+<style>
+[hidden]{display:none!important}
+#sitePublic :is(.cause-card,.event-row,.team-card,.quote-card){cursor:pointer;transition:transform .2s,box-shadow .2s}
+#sitePublic :is(.cause-card,.event-row,.team-card,.quote-card):hover{transform:translateY(-4px);box-shadow:0 14px 30px #3b40542b}
+.faq-item h4{cursor:pointer}.faq-item h4::after{content:' ＋'}.faq-item.open h4::after{content:' －'}.faq-item:not(.open) p{display:none}
+#home{position:fixed;left:14px;bottom:14px;z-index:90;background:#3b4054;color:#fff;padding:10px 18px;border-radius:30px;font-weight:700;box-shadow:0 6px 18px #0004}
+#det img,#det video{max-width:100%;height:auto;max-height:50vh}#det .team-avatar{margin:auto}
+.kpis,.charts{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));margin:16px 0}
+.charts{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.kpi{border:0;text-align:left;color:#fff;border-radius:14px;padding:18px;background:linear-gradient(135deg,var(--c),#22252f)}
+.kpi b{display:block;font:800 1.8rem Montserrat,sans-serif}.kpi i{font-style:normal;font-size:1.6rem}
+.chart{border:1px solid #e5e8eb;border-radius:14px;padding:14px}.chart svg{width:100%;height:auto}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tools select{width:auto;margin:0}.tools .btn{margin:0;background:#10608f;color:#fff}
+</style>
+<a id="home" href="#accueil" hidden>← Accueil</a>
+<dialog id="det"></dialog>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],DB=supabaseClient;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* chaque rubrique s'ouvre dans sa propre page */
+const PAGES=['services','apropos','evenements','equipe','temoignages','galerie','blog','faq','don','contact'];
+function page(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'';
+ $$('#sitePublic>section:not(.formpage),#sitePublic>.stats-band').forEach(s=>s.hidden=!!p&&s.id!==p);
+ $('#home').hidden=!(p||h==='donner'||h==='membre');if(p){if($('#adminApp').style.display==='block')view(false);setTimeout(()=>scrollTo(0,0),0)}}
+addEventListener('hashchange',page);page();
+$('.search-btn').addEventListener('click',()=>{$$('#sitePublic>section:not(.formpage)').forEach(s=>s.hidden=false);$$('.faq-item').forEach(f=>f.classList.add('open'))},true);
+/* chaque carte est une action */
+const det=$('#det');
+function go(hash,field,text){det.close();location.hash=hash;const f=$(field);if(f)f.value=text}
+function act(kind,title){
+ if(kind==='cause-card')go('donner','#f-donner textarea','Pour : '+title);
+ else if(kind==='event-row'){go('contact','#cMessage','Je souhaite participer à : '+title);$('#cMotif').value='benevole'}
+ else go('contact','#cMessage','À propos de : '+title)}
+$('#sitePublic').addEventListener('click',e=>{
+ const faq=e.target.closest('.faq-item');if(faq){faq.classList.toggle('open');return}
+ const c=e.target.closest('.cause-card,.event-row,.team-card,.quote-card');if(!c||e.target.closest('video,audio'))return;
+ const kind=['cause-card','event-row','team-card','quote-card'].find(k=>c.classList.contains(k)),title=c.querySelector('h3,h4,strong')?.textContent||'';
+ if(e.target.closest('a.btn')){e.preventDefault();act(kind,title);return}
+ const copy=c.cloneNode(true);copy.querySelectorAll('a.btn').forEach(a=>a.remove());copy.style.cssText='border:0';
+ const label={'cause-card':'Soutenir ce programme','event-row':'Participer','team-card':'Contacter','quote-card':'Nous contacter'}[kind];
+ det.innerHTML='<div></div><p><button class="btn btn-orange" id="dA">'+label+'</button> <button class="btn-sm" id="dX">Fermer</button></p>';
+ det.firstChild.append(copy);det.showModal();$('#dX').onclick=()=>det.close();$('#dA').onclick=()=>act(kind,title)});
+
+/* tableau de bord et rapport PDF */
+document.head.insertAdjacentHTML('beforeend',`<style>.d5{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:24px}
+.d5 button{border:0;border-left:5px solid var(--c);border-radius:12px;background:#fff;text-align:left;padding:18px 24px;box-shadow:0 5px 18px #0001;font:700 .8rem Montserrat,sans-serif;text-transform:uppercase;color:#6c7a89}
+.d5 b{display:block;font-size:2rem;color:var(--navy)}.d2{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
+.d2>div{border-radius:12px;padding:20px;box-shadow:0 5px 18px #0001}.cv{position:relative;height:280px}.cv p{text-align:center;padding-top:120px;color:#6c7a89}
+#gpdf{background:#5c9e32;color:#fff;border:0;border-radius:5px;padding:8px 14px;margin-left:auto;margin-right:4px}</style>`);
+const ICON={dash:'📊',members:'👥',member_categories:'🏷️',slides:'🖼️',programs:'🤝',events:'📅',team:'👔',medias:'📷',posts:'📰',testimonials:'💬',faqs:'❓',messages:'✉️',donations:'💰',content:'✏️',site:'🌐'};
+$$('.sidebar a').forEach(a=>a.textContent=(ICON[a.dataset.p]||'')+' '+a.textContent);
+$('.sidebar li').insertAdjacentHTML('afterend','<li><a data-p="reports">📄 Rapports PDF</a></li>');
+$('.logout-btn').insertAdjacentHTML('beforebegin','<button id="gpdf">📥 Rapport global PDF</button>');
+const MOIS=['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'],TB=['donations','members','messages','events','medias','programs'];
+let year=new Date().getFullYear(),live=[];
+async function all(t){let a=[],i=0,r;do{r=await DB.from(t).select('*').order('created_at',{ascending:false}).range(i,i+999);if(r.error)throw r.error;a=a.concat(r.data);i+=1000}while(r.data.length===1000);return a}
+async function fetchAll(){const D={},bad=[];await Promise.all(TB.map(async t=>{try{D[t]=await all(t)}catch(e){D[t]=[];bad.push(t)}}));return{D,bad}}
+const load=src=>new Promise((ok,no)=>{if($(`script[data-ok="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=()=>{s.dataset.ok=src;ok()};s.onerror=()=>{s.remove();no(Error('Bibliothèque non chargée, vérifiez la connexion.'))};document.head.append(s)});
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+const chartLib=()=>load(CDN+'Chart.js/4.4.1/chart.umd.min.js');
+const month=a=>MOIS.map((_,m)=>a.filter(x=>{const d=new Date(x.created_at);return d.getFullYear()===year&&d.getMonth()===m}).length);
+const statut=x=>/^confirm/i.test(x.statut||'')?'Confirmé':/^re[cç]/i.test(x.statut||'')?'Reçu':'En attente';
+function defs(D){const pie=(labels,data,colors)=>({type:'doughnut',data:{labels,datasets:[{data,backgroundColor:colors}]},options:{plugins:{legend:{position:'bottom'}}}});
+ const cart=(type,datasets)=>({type,data:{labels:MOIS,datasets},options:{plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,suggestedMax:5,ticks:{precision:0}}}}});
+ const types=['don','parrainage','partenariat'],st=['En attente','Confirmé','Reçu'];
+ return[['Répartition des dons par type',pie(['Don','Parrainage','Partenariat'],types.map(t=>D.donations.filter(x=>x.type===t).length),['#f59c1a','#5c9e32','#1a86c8'])],
+ ['Messages et dons par mois',cart('bar',[{label:'Messages',data:month(D.messages),backgroundColor:'#1a86c8'},{label:'Dons',data:month(D.donations),backgroundColor:'#f59c1a'}])],
+ ['Évolution des membres',cart('line',[{label:'Membres',data:month(D.members),borderColor:'#5c9e32',backgroundColor:'#5c9e3233',fill:true,tension:.3}])],
+ ['Statut des demandes de dons',pie(st,st.map(s=>D.donations.filter(x=>statut(x)===s).length),['#e67e22','#2e8b57','#1a86c8'])]]}
+const empty=c=>c.type==='doughnut'&&!c.data.datasets[0].data.some(Boolean);
+window.proDash=async box=>{box.textContent='Chargement…';let D,bad;try{[{D,bad}]=await Promise.all([fetchAll(),chartLib()])}catch(e){box.textContent=e.message;return}
+ if($('#panelTitle').textContent!=='Tableau de bord')return;
+ const K=[['Membres','members','#f59c1a'],['Dons','donations','#5c9e32'],['Messages','messages','#1a86c8'],['Événements','events','#8e44ad'],['Médias','medias','#e67e22']],G=defs(D),now=new Date().getFullYear();
+ box.innerHTML=`${bad.length?`<p class="msg-err">Données indisponibles : ${bad.join(', ')}</p>`:''}
+ <div class="d5">${K.map(([l,t,c])=>`<button style="--c:${c}" data-go="${t}">${l}<b>${bad.includes(t)?'–':D[t].length}</b></button>`).join('')}</div>
+ <p>Année des graphiques : <select id="yr" style="width:auto">${[now,now-1,now-2].map(y=>`<option ${y===year?'selected':''}>${y}</option>`).join('')}</select></p>
+ <div class="d2">${G.map(([t],i)=>`<div><h3>${t}</h3><div class="cv"><canvas id="c${i}"></canvas></div></div>`).join('')}</div>
+ <h2 style="margin-top:28px">Derniers messages reçus</h2><table><tr><th>Nom</th><th>Email</th><th>Motif</th><th>Message</th><th>Date</th></tr>${D.messages.slice(0,5).map(x=>`<tr><td>${esc(x.nom)}</td><td>${esc(x.email)}</td><td>${esc(x.motif)}</td><td>${esc(String(x.message||'').slice(0,60))}</td><td>${new Date(x.created_at).toLocaleDateString('fr-FR')}</td></tr>`).join('')||'<tr><td colspan="5">Aucun message pour le moment.</td></tr>'}</table>`;
+ live.forEach(c=>c.destroy());live=[];
+ G.forEach(([,c],i)=>{const cv=$('#c'+i);if(empty(c))cv.parentNode.innerHTML='<p>Aucune donnée pour le moment</p>';else{c.options.maintainAspectRatio=false;live.push(new Chart(cv,c))}});
+ $('#yr').onchange=e=>{year=+e.target.value;proDash(box)};
+ $$('[data-go]').forEach(b=>b.onclick=()=>$(`.sidebar a[data-p="${b.dataset.go}"]`).click())};
+function csv(name,rows,cols){const q=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[cols,...rows.map(r=>cols.map(c=>r[c]))].map(r=>r.map(q).join(';')).join('\n')],{type:'text/csv'}));a.download=name+'.csv';a.click()}
+async function pdf(e){const b=e.currentTarget;b.disabled=true;try{
+ await chartLib();await load(CDN+'jspdf/2.5.1/jspdf.umd.min.js');await load(CDN+'jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+ const{D,bad}=await fetchAll(),d=new jspdf.jsPDF(),dt=x=>new Date(x.created_at).toLocaleDateString('fr-FR');
+ d.setFontSize(15);d.text('O.N.G Maman Astride Ngolu',14,16);d.setFontSize(11);d.text('Rapport global — édité le '+new Date().toLocaleDateString('fr-FR'),14,24);d.text(`Graphiques : année ${year}. Listes : toutes les données.`,14,31);
+ defs(D).forEach(([t,c],i)=>{const x=14+(i%2)*94,y=44+Math.floor(i/2)*85;d.setFontSize(10);d.text(t,x,y);if(empty(c)){d.text('Aucune donnée',x,y+10);return}
+  const cv=document.createElement('canvas');cv.width=600;cv.height=450;Object.assign(c.options,{responsive:false,animation:false,devicePixelRatio:2});const g=new Chart(cv,c);d.addImage(g.toBase64Image(),'PNG',x,y+3,88,66);g.destroy()});
+ d.addPage();
+ const table=(title,head,body)=>{let y=(d.lastAutoTable?.finalY||8)+12;if(y>260){d.addPage();y=18}d.setFontSize(12);d.text(title,14,y);d.autoTable({startY:y+3,head:[head],body:body.length?body:[['Aucune donnée']],headStyles:{fillColor:[59,64,84]},styles:{fontSize:8}})};
+ const usd=a=>String(a.reduce((s,x)=>s+(+x.montant||0),0));
+ table('Synthèse',['Indicateur','Valeur'],[['Membres',D.members.length],['Cotisations attendues (USD)',usd(D.members)],['Demandes de dons',D.donations.length],['Dons confirmés ou reçus (USD)',usd(D.donations.filter(x=>statut(x)!=='En attente'))],['Messages',D.messages.length],['Événements',D.events.length],['Médias',D.medias.length]]);
+ table('Dons',['Date','Nom','Type','USD','Statut'],D.donations.map(x=>[dt(x),x.nom,x.type,x.montant,x.statut]));
+ table('Membres',['Date','Nom','Catégorie','USD','Statut'],D.members.map(x=>[dt(x),x.nom,x.categorie,x.montant,x.statut]));
+ table('Événements',['Date','Titre','Lieu'],D.events.map(x=>[x.date_event,x.titre,x.lieu]));
+ table('Programmes',['Titre','Avancement'],D.programs.map(x=>[x.titre,(x.progression||0)+' %']));
+ if(bad.length)table('Données indisponibles',['Table'],bad.map(x=>[x]));
+ d.save('rapport-ong-'+new Date().toISOString().slice(0,10)+'.pdf')}catch(x){alert('PDF impossible : '+x.message)}b.disabled=false}
+$('#gpdf').onclick=pdf;
+$('.sidebar a[data-p="reports"]').onclick=e=>{$('#panelTitle').textContent='Rapports PDF';$$('.sidebar a').forEach(a=>a.classList.toggle('active',a===e.target));
+ $('#box').innerHTML='<p>Téléchargez les rapports de l’ONG. Ils contiennent des données personnelles : partagez-les avec prudence.</p><button class="btn btn-orange" id="rp">📥 Rapport global PDF</button> <button class="btn btn-orange" id="rd">Dons (Excel/CSV)</button> <button class="btn btn-orange" id="rm">Membres (Excel/CSV)</button>';
+ $('#rp').onclick=pdf;
+ const exp=(t,n,cols)=>async()=>{try{csv(n,await all(t),cols)}catch(x){alert(x.message)}};
+ $('#rd').onclick=exp('donations','dons',['created_at','nom','email','telephone','type','montant','statut']);
+ $('#rm').onclick=exp('members','membres',['created_at','nom','email','telephone','adresse','categorie','montant','statut'])};
+})();
+</script>
+<script>if(location.hash==='#admin')openAdminView();</script>
 </body>
 </html>
