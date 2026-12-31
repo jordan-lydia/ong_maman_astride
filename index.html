@@ -315,10 +315,6 @@ d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>box.replaceChildren();
 d.onkeydown=e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)}})();
 </script>
 <style>
-body.tab #sitePublic>section:not(.on){display:none}body.tab #sitePublic>section.on{min-height:70vh}
-#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;max-width:1180px;margin:30px auto;padding:0 20px}
-#tiles a{text-align:center;padding:20px 8px;border-radius:14px;background:#fff;box-shadow:0 8px 22px #3b405422;font-weight:700;border-bottom:5px solid #f59c1a;font-size:2rem}#tiles a span{display:block;font-size:.9rem}
-#tiles a:nth-child(3n+2){border-color:#1a86c8}#tiles a:nth-child(3n){border-color:#5c9e32}
 .nav-menu a.here{color:var(--orange)}
 .kpis,.dbg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:18px}.dbg{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .kpis button{text-align:left;border:0;border-radius:14px;padding:18px;color:#fff;background:var(--c)}.kpis b{display:block;font-size:2rem}
@@ -326,31 +322,8 @@ body.tab #sitePublic>section:not(.on){display:none}body.tab #sitePublic>section.
 .donut{width:150px;height:150px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center}.donut b{background:#fff;width:90px;height:90px;border-radius:50%;text-align:center;line-height:90px;font-size:1.6rem}
 .bars{display:flex;gap:8px;height:180px;margin:10px 0}.bars>div{flex:1;display:flex;flex-direction:column;text-align:center;font-size:.75rem}.bars span{flex:1;display:flex;align-items:flex-end;gap:2px}.bars em{flex:1;border-radius:4px 4px 0 0;color:#fff;font-style:normal}
 </style>
-<script>
-(()=>{const root=document.getElementById('sitePublic'),secs=[...root.querySelectorAll(':scope>section:not(.formpage)')];
-const tiles=document.createElement('div');tiles.id='tiles';tiles.innerHTML=[['apropos','ℹ️','À propos'],['services','🤝','Programmes'],['evenements','📅','Événements'],['equipe','👥','Équipe'],['galerie','🖼️','Galerie'],['blog','📰','Actualités'],['temoignages','💬','Témoignages'],['donner','🧡','Faire un don'],['membre','🪪','Devenir membre'],['contact','✉️','Contact']].map(t=>`<a href="#${t[0]}">${t[1]}<span>${t[2]}</span></a>`).join('');
-const stats=root.querySelector('.stats-band');stats.before(tiles);
-function tab(){const h=location.hash.slice(1)||'accueil';if(['admin','donner','membre'].includes(h)){document.body.classList.remove('tab');tiles.style.display='none';stats.style.display=h==='admin'?'':'none';return}
- const id=secs.some(s=>s.id===h)?h:'accueil';document.body.classList.add('tab');if(root.style.display==='none')view(false);
- secs.forEach(s=>s.classList.toggle('on',s.id===id||id==='accueil'&&s===stats));tiles.style.display=id==='accueil'?'':'none';stats.style.display=id==='accueil'?'':'none';
- document.querySelectorAll('.nav-menu a').forEach(a=>a.classList.toggle('here',a.hash==='#'+id));scrollTo({top:0,behavior:'instant'})}
-addEventListener('hashchange',tab);tab();
-const shut=closeAdminView;closeAdminView=()=>{shut();location.hash='accueil'};
-document.querySelector('.search-btn').onclick=()=>{const q=(prompt('Rechercher sur le site :')||'').toLowerCase();if(!q)return;const e=secs.flatMap(s=>[...s.querySelectorAll('h1,h2,h3,h4,p,figcaption')]).find(x=>x.textContent.toLowerCase().includes(q));if(!e)return alert('Aucun résultat');location.hash=e.closest('section').id;setTimeout(()=>e.scrollIntoView({block:'center'}),100)}})();
-</script>
-<style>
-#programsGrid>*,#eventsList>.event-row,#teamGrid>*,#blog .cause-card,#temoignages .quote-card{cursor:pointer;transition:transform .2s}
-#programsGrid>:hover,#eventsList>.event-row:hover,#teamGrid>:hover,#blog .cause-card:hover,#temoignages .quote-card:hover{transform:translateY(-4px)}
-#fiche{width:min(720px,94vw);padding:20px}#fiche>div>*{cursor:auto;transform:none!important}
-#fiche img:not(.team-avatar img){width:100%;height:auto;max-height:60vh;object-fit:contain}
-</style>
-<dialog id="fiche" aria-label="Détail"><button class="btn-sm" id="ficheX">× Fermer</button><div></div></dialog>
-<script>
-(()=>{const d=document.getElementById('fiche'),box=d.querySelector('div');
-const Q='#programsGrid>*,#eventsList>.event-row,#teamGrid>*,#blog .cause-card,#temoignages .quote-card';
-document.getElementById('sitePublic').addEventListener('click',e=>{const c=e.target.closest(Q);if(!c||e.target.closest('a,button,video,audio'))return;box.replaceChildren(c.cloneNode(true));d.showModal()});
-document.getElementById('ficheX').onclick=()=>d.close();d.onclick=e=>{if(e.target===d||e.target.closest('a'))d.close()};d.onclose=()=>box.replaceChildren()})();
-</script>
+
+
 <style>
 [hidden]{display:none!important}
 #sitePublic :is(.cause-card,.event-row,.team-card,.quote-card){cursor:pointer;transition:transform .2s,box-shadow .2s}
@@ -372,7 +345,7 @@ document.getElementById('ficheX').onclick=()=>d.close();d.onclick=e=>{if(e.targe
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],DB=supabaseClient;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* chaque rubrique s'ouvre dans sa propre page */
-const PAGES=['services','apropos','evenements','equipe','temoignages','galerie','blog','faq','don','contact'];
+const PAGES=[];
 function page(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'';
  $$('#sitePublic>section:not(.formpage),#sitePublic>.stats-band').forEach(s=>s.hidden=!!p&&s.id!==p);
  $('#home').hidden=!(p||h==='donner'||h==='membre');if(p){if($('#adminApp').style.display==='block')view(false);setTimeout(()=>scrollTo(0,0),0)}}
