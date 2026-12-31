@@ -361,7 +361,7 @@ function act(kind,title){
 $('#sitePublic').addEventListener('click',e=>{
  const faq=e.target.closest('.faq-item');if(faq){faq.classList.toggle('open');return}
  const c=e.target.closest('.cause-card,.event-row,.team-card,.quote-card');if(!c||e.target.closest('video,audio'))return;
- const kind=['cause-card','event-row','team-card','quote-card'].find(k=>c.classList.contains(k)),title=c.querySelector('h3,h4,strong')?.textContent||'';
+ const kind=c.closest('#blog')?'quote-card':['cause-card','event-row','team-card','quote-card'].find(k=>c.classList.contains(k)),title=c.querySelector('h3,h4,strong')?.textContent||'';
  if(e.target.closest('a.btn')){e.preventDefault();act(kind,title);return}
  const copy=c.cloneNode(true);copy.querySelectorAll('a.btn').forEach(a=>a.remove());copy.style.cssText='border:0';
  const label={'cause-card':'Soutenir ce programme','event-row':'Participer','team-card':'Contacter','quote-card':'Nous contacter'}[kind];
@@ -435,5 +435,18 @@ $('.sidebar a[data-p="reports"]').onclick=e=>{$('#panelTitle').textContent='Rapp
 })();
 </script>
 <script>if(location.hash==='#admin')openAdminView();</script>
+<style>
+#blog .simple-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#blog .cause-card>img,#blog .cause-card>video{width:100%;height:170px;object-fit:cover}
+#blog .cause-card>video{pointer-events:none}#blog .cause-card>video::-webkit-media-controls{display:none!important}
+#blog .cause-card{position:relative}
+#blog .cause-card:has(>video)::after{content:'▶';position:absolute;top:63px;left:calc(50% - 22px);width:44px;height:44px;line-height:44px;text-align:center;border-radius:50%;background:#000a;color:#fff;pointer-events:none}
+#blog .cause-body{padding:14px}#blog .cause-body h3{font-size:.95rem}
+#blog .cause-body p{margin:0;font-size:.82rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#det{width:min(820px,94vw)}#det .cause-card>img,#det .cause-card>video{width:100%;height:auto;max-height:60vh;object-fit:contain;background:#000}
+@media(max-width:800px){#blog .simple-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#blog .simple-grid{grid-template-columns:1fr}}
+</style>
+<script>document.getElementById('det').addEventListener('close',e=>e.target.querySelectorAll('video,audio').forEach(m=>m.pause()));</script>
 </body>
 </html>
